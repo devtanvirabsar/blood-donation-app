@@ -1,0 +1,87 @@
+import { createBrowserRouter } from "react-router";
+import MainLayout from "../pages/MainLayout";
+import Home from "../pages/Home";
+import Login from "../pages/Login";
+import Registration from "../pages/Registration";
+import Blog from "../pages/Blog";
+import BlogDetails from "../pages/BlogDetails";
+import DashboardLayout from "../Layouts/DashboardLayout";
+import Profile from "../pages/Profile";
+import DonorDashboardHome from "../pages/DonorDashboardHome";
+import MyDonationRequests from "../pages/MyDonationRequests";
+import CreateDonationRequest from "../pages/CreateDonationRequest";
+import AdminDashboardHome from "../pages/AdminDashboardHome";
+import AllUsers from "../pages/AllUsers";
+import ContentManagement from "../pages/ContentManagement";
+import AddBlog from "../pages/AddBlog";
+import DashboardHome from "../pages/DashboardHome";
+
+const route = createBrowserRouter([
+    {
+        path: '/',
+        Component: MainLayout,
+        children: [
+            {
+                index: true,
+                Component: Home
+            },
+            {
+                path: '/login',
+                Component: Login
+            },
+            {
+                path: '/register',
+                Component: Registration
+            },
+            {
+                path: '/blog',
+                Component: Blog
+            },
+            {
+                path: '/blog/:id',
+                Component: BlogDetails
+            }
+        ]
+    },
+    {
+        path: '/dashboard',
+        Component: DashboardLayout,
+        children: [
+            {
+                index: true,
+                Component: DashboardHome
+            },
+            {
+                path: 'profile',
+                Component: Profile
+            },
+            
+            {
+                path: 'all-users',
+                Component: AllUsers
+            },
+            {
+                path: 'all-blood-donation-request',
+                Component: MyDonationRequests // Admin has same view as donor for this
+            },
+            {
+                path: 'content-management',
+                Component: ContentManagement
+            },
+            {
+                path: 'content-management/add-blog',
+                Component: AddBlog
+            },
+            {
+                path: 'create-donation-request',
+                Component: CreateDonationRequest
+            },
+            {
+                path: 'my-donation-requests',
+                Component: MyDonationRequests
+            }
+        ]
+    }
+])
+
+export default route;
