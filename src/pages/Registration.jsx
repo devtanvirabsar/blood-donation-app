@@ -1,3 +1,4 @@
+import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 
 const Registration = () => {
@@ -5,6 +6,7 @@ const Registration = () => {
     const [upazilas, setUpazilas] = useState([]);
     const [filteredUpazilas, setFilteredUpazilas] = useState([]);
     const [selectedDistrict, setSelectedDistrict] = useState('');
+    // const [image,setImage] = useState('');
 
     useEffect(() => {
         // Fetch districts
@@ -33,6 +35,31 @@ const Registration = () => {
         setFilteredUpazilas(filtered);
     };
 
+    const handelImg = async (e) => {
+        const file = e.target.files[0];
+        const formdata = new FormData();
+        formdata.append('image', file);
+        const url = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_upload_Img_key}`
+        await axios.post(url, formdata)
+            .then(res => {
+                
+                if (res.data.success) {
+                    console.log('Image uploaded successfully:', res.data.data.url);
+                } else {
+                    console.error('Image upload failed:', res.data.message);
+                }
+            })
+            .catch(err => {
+                console.error('Error uploading image:', err);
+            });
+    }
+
+    const handleSubmit = (e) => {
+        e.preventDefult();
+        
+        // console.log(url);
+    }
+
     return (
         <div className="hero min-h-screen bg-base-200">
             <div className="hero-content flex-col lg:flex-row-reverse">
@@ -41,21 +68,23 @@ const Registration = () => {
                     <p className="py-6"></p>
                 </div>
                 <div className="card shrink-0 w-full max-w-sm shadow-2xl bg-base-100">
-                    <form className="card-body">
-                         <label className="label">
-                                <span className="label-text">Name</span>
-                            </label>
-                            <input type="email" placeholder="name" className="input input-bordered" required />
+                    <form onSubmit={handleSubmit} className="card-body">
+                        <label className="label">
+                            <span className="label-text">Name</span>
+                        </label>
+                        <input type="text" placeholder="name" className="input input-bordered" required />
 
-                             <label className="label">
-                                <span className="label-text">Email</span>
-                            </label>
-                            <input type="email" placeholder="email" className="input input-bordered" required />
+                        <label className="label">
+                            <span className="label-text">Profile Picture</span>
+                        </label>
+                        <input type="file"
+                            onChange={handelImg}
+                            placeholder="Drop Profile Picture" className="input input-bordered" required />
 
-                             <label className="label">
-                                <span className="label-text">Email</span>
-                            </label>
-                            <input type="email" placeholder="email" className="input input-bordered" required />
+                        <label className="label">
+                            <span className="label-text">Email</span>
+                        </label>
+                        <input type="email" placeholder="email" className="input input-bordered" required />
                         {/* ... other form fields ... */}
                         <div className="form-control">
                             <label className="label">
