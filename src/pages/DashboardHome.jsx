@@ -1,21 +1,24 @@
-import React from 'react';
-import { AuthContext } from '../AuthProvider/AuthContext';
+import React, { use, useState } from 'react';
+import { AuthContext } from '../AuthProvider/AuthProvider';
 import DonorDashboardHome from './DonorDashboardHome';
 import AdminDashboardHome from './AdminDashboardHome';
+import axios from 'axios';
 
 const DashboardHome = () => {
-    // const { user } = use(AuthContext); , { use }
-
-    const user = {
-        role: 'donor', // This should be replaced with actual user data from context
-        // other user properties can be added here
-    }
-
-    if (!user) {
+    const { user } = use(AuthContext);
+    const [mainUser, setMainUser] = useState(null);
+  
+    
+        axios.get(`http://localhost:5000/user?email=${user?.email}`)
+            .then((res) => {
+                setMainUser(res.data);
+            })
+    
+    if (!mainUser) {
         return <div className="text-center py-12">Loading user data...</div>;
     }
 
-    switch (user.role) {
+    switch (mainUser.role) {
         case 'donor':
             return <DonorDashboardHome />;
         case 'admin':

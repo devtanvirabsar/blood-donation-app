@@ -15,6 +15,7 @@ import AllUsers from "../pages/AllUsers";
 import ContentManagement from "../pages/ContentManagement";
 import AddBlog from "../pages/AddBlog";
 import DashboardHome from "../pages/DashboardHome";
+import PrivateRoute from '../AuthProvider/PrivateRoute'
 
 const route = createBrowserRouter([
     {
@@ -45,7 +46,7 @@ const route = createBrowserRouter([
     },
     {
         path: '/dashboard',
-        Component: DashboardLayout,
+        element: <PrivateRoute><DashboardLayout /></PrivateRoute>,
         children: [
             {
                 index: true,

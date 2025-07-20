@@ -1,9 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AuthContext } from '../AuthProvider/AuthProvider';
 
 const DonorDashboardHome = () => {
     const [recentRequests, setRecentRequests] = useState([]);
-    const userName = "John Doe"; // This should come from authenticated user context
+    const {user} = use(AuthContext)
+    // This will log the user object from AuthContext
+    const userName = user?.displayName ||'null'
 
     useEffect(() => {
         // In a real application, you would fetch requests specific to the logged-in user
