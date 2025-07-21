@@ -1,0 +1,40 @@
+import React from 'react';
+import { Link } from 'react-router';
+
+const Table = ({ request }) => {
+    const {recipient_name,recipient_district,recipient_upazila,blood_group,donation_date,donation_time,_id} = request
+    return (
+
+
+
+
+
+        <tr key={request._id}>
+            <td>{recipient_name}</td>
+            <td>{recipient_district}, {recipient_upazila}</td>
+            <td>{donation_date}</td>
+            <td>{donation_time}</td>
+            <td>{blood_group}</td>
+            <td>Pending</td>
+            <td>
+                {request.status === 'inprogress' && request.donor_name ? (
+                    `Name: ${request.donor_name}, Email: ${request.donor_email}`
+                ) : (
+                    'N/A'
+                )}
+            </td>
+            <td>
+                <div className="flex gap-2">
+                    <button className="btn btn-sm btn-info">Edit</button>
+                    <button className="btn btn-sm btn-error">Delete</button>
+                    <Link to={`/dashboard/donation-request/${_id}`} className="btn btn-sm btn-primary">View</Link>
+                </div>
+            </td>
+        </tr>
+
+
+
+    );
+};
+
+export default Table;

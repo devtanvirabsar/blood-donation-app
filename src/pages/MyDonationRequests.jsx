@@ -1,23 +1,24 @@
-import React, { useEffect, useState } from 'react';
-import { Link } from 'react-router';
+import React, { useContext, useEffect, useState } from 'react';
+import { Link, useLoaderData } from 'react-router-dom';
+import { AuthContext } from '../AuthProvider/AuthProvider';
+import Table from '../Components/Table';
 
 const MyDonationRequests = () => {
+    const data = useLoaderData();
+    const { user } = useContext(AuthContext);
     const [allRequests, setAllRequests] = useState([]);
     const [filteredRequests, setFilteredRequests] = useState([]);
     const [filterStatus, setFilterStatus] = useState('all');
     const [currentPage, setCurrentPage] = useState(1);
-    const requestsPerPage = 5; // Number of requests per page
-    const userName = "John Doe"; // This should come from authenticated user context
+    const requestsPerPage = 5;
 
     useEffect(() => {
-        fetch('/donationRequests.json')
-            .then(res => res.json())
-            .then(data => {
-                const userRequests = data.filter(req => req.requester_name === userName);
-                setAllRequests(userRequests);
-                setFilteredRequests(userRequests);
-            });
-    }, [userName]);
+        if (user?.displayName) {
+            const userRequests = data.filter(req => req.name === user.displayName);
+            setAllRequests(userRequests);
+            setFilteredRequests(userRequests);
+        }
+    }, [data, user?.displayName]);
 
     useEffect(() => {
         if (filterStatus === 'all') {
@@ -25,16 +26,13 @@ const MyDonationRequests = () => {
         } else {
             setFilteredRequests(allRequests.filter(req => req.status === filterStatus));
         }
-        setCurrentPage(1); // Reset to first page on filter change
+        setCurrentPage(1);
     }, [filterStatus, allRequests]);
 
-    // Pagination logic
     const indexOfLastRequest = currentPage * requestsPerPage;
     const indexOfFirstRequest = indexOfLastRequest - requestsPerPage;
     const currentRequests = filteredRequests.slice(indexOfFirstRequest, indexOfLastRequest);
-
     const totalPages = Math.ceil(filteredRequests.length / requestsPerPage);
-
     const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
     return (
@@ -73,30 +71,7 @@ const MyDonationRequests = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {currentRequests.map(request => (
-                                <tr key={request.id}>
-                                    <td>{request.recipient_name}</td>
-                                    <td>{request.recipient_district}, {request.recipient_upazila}</td>
-                                    <td>{request.donation_date}</td>
-                                    <td>{request.donation_time}</td>
-                                    <td>{request.blood_group}</td>
-                                    <td>{request.status}</td>
-                                    <td>
-                                        {request.status === 'inprogress' && request.donor_name ? (
-                                            `Name: ${request.donor_name}, Email: ${request.donor_email}`
-                                        ) : (
-                                            'N/A'
-                                        )}
-                                    </td>
-                                    <td>
-                                        <div className="flex gap-2">
-                                            <button className="btn btn-sm btn-info">Edit</button>
-                                            <button className="btn btn-sm btn-error">Delete</button>
-                                            <Link to={`/dashboard/donation-request/${request.id}`} className="btn btn-sm btn-primary">View</Link>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
+                            {currentRequests.map(request => <Table key={request._id} request={request}></Table>)}
                         </tbody>
                     </table>
                 </div>
@@ -106,7 +81,6 @@ const MyDonationRequests = () => {
                 </div>
             )}
 
-            {/* Pagination Controls */}
             <div className="flex justify-center gap-2">
                 {[...Array(totalPages).keys()].map(number => (
                     <button

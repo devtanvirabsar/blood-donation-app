@@ -50,6 +50,7 @@ const route = createBrowserRouter([
         children: [
             {
                 index: true,
+                loader: ()=> fetch('http://localhost:5000/donationRequests'),
                 Component: DashboardHome
             },
             {
@@ -79,6 +80,7 @@ const route = createBrowserRouter([
             },
             {
                 path: 'my-donation-requests',
+                loader: () => fetch('http://localhost:5000/donationRequests'),
                 Component: MyDonationRequests
             }
         ]
