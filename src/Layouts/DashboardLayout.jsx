@@ -1,11 +1,19 @@
-import React from 'react';
+import React, { use, useState } from 'react';
 import { Outlet, Link } from 'react-router-dom';
-import { AuthContext } from '../AuthProvider/AuthContext';
+import { AuthContext } from '../AuthProvider/AuthProvider';
+import axios from 'axios';
 
 const DashboardLayout = () => {
-    const  user = {
-        role: 'donor', // This should be replaced with actual user data from context
-    }
+    const {user} = use(AuthContext)
+    const [useer, setUseer] = useState(null)
+
+    axios.get(`http://localhost:5000/user?email=${user?.email}`)
+    .then((res)=>{
+        setUseer(res.data);
+    })
+
+    // console.log(useer);
+ 
 
     return (
         <div className="drawer lg:drawer-open">
@@ -15,14 +23,14 @@ const DashboardLayout = () => {
                 <ul className="menu p-4 w-64 min-h-full bg-base-200 text-base-content">
                     {/* Sidebar content here */}
                     <li><Link to="/dashboard/profile">Profile</Link></li>
-                    {user?.role === 'donor' && (
+                    {useer?.role === 'donor' && (
                         <>
                             <li><Link to="/dashboard">Dashboard Home</Link></li>
                             <li><Link to="/dashboard/my-donation-requests">My Donation Requests</Link></li>
                             <li><Link to="/dashboard/create-donation-request">Create Donation Request</Link></li>
                         </>
                     )}
-                    {user?.role === 'admin' && (
+                    {useer?.role === 'admin' && (
                         <>
                             <li><Link to="/dashboard">Dashboard Home</Link></li>
                             <li><Link to="/dashboard/all-users">All Users</Link></li>
@@ -30,7 +38,7 @@ const DashboardLayout = () => {
                             <li><Link to="/dashboard/content-management">Content Management</Link></li>
                         </>
                     )}
-                    {user?.role === 'volunteer' && (
+                    {useer?.role === 'volunteer' && (
                         <>
                             <li><Link to="/dashboard">Dashboard Home</Link></li>
                             <li><Link to="/dashboard/all-blood-donation-request">All Blood Donation Requests</Link></li>

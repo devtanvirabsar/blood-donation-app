@@ -4,6 +4,7 @@ import DonorDashboardHome from './DonorDashboardHome';
 import AdminDashboardHome from './AdminDashboardHome';
 import axios from 'axios';
 import { useLoaderData } from 'react-router-dom';
+import Loading from '../Components/Loading';
 
 const DashboardHome = () => {
     const data = useLoaderData(); // Loader data from route
@@ -25,7 +26,7 @@ const DashboardHome = () => {
 
     // Show loading UI until user data comes
     if (!mainUser) {
-        return <div className="text-center py-12">Loading user data...</div>;
+        return <Loading />;
     }
 
     // Conditional rendering based on user role
