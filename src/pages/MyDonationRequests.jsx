@@ -2,6 +2,8 @@ import React, { useContext, useEffect, useState } from 'react';
 import { Link, useLoaderData } from 'react-router-dom';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import Table from '../Components/Table';
+import { useQuery } from '@tanstack/react-query';
+import axios from 'axios';
 
 const MyDonationRequests = () => {
     const data = useLoaderData();
@@ -11,6 +13,15 @@ const MyDonationRequests = () => {
     const [filterStatus, setFilterStatus] = useState('all');
     const [currentPage, setCurrentPage] = useState(1);
     const requestsPerPage = 5;
+
+    const {data: request} = useQuery({
+        queryKey: ['donationRequests', user?.email],
+        queryFn: async () =>{
+            const res = await axios.get('http://localhost:5000/donationRequests');
+            return res.data;
+        }
+    })
+    console.log(request, 'hello');
 
     useEffect(() => {
         if (user?.displayName) {

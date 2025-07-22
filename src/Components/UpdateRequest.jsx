@@ -3,9 +3,14 @@ import { AuthContext } from '../AuthProvider/AuthProvider';
 import { useForm } from 'react-hook-form';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import { useLoaderData, useParams } from 'react-router';
 
 // this component allows users to update their donation requests
 const UpdateRequest = () => {
+    const {recipient_name,recipient_district
+} = useLoaderData()
+    const {id} = useParams()
+    
     const { user } = use(AuthContext)
     const [districts, setDistricts] = useState([]);
     const [upazilas, setUpazilas] = useState([]);
@@ -44,13 +49,14 @@ const UpdateRequest = () => {
     }, []);
 
      const onsubmit = (data) => {
-            axios.post('http://localhost:5000/donation-requests', data)
+            axios.patch(`http://localhost:5000/update-donation-request/${id}`, data)
                 .then(res => {
-                    
-                    if (res.data.insertedId) {
+                    console.log(res.data);
+                    if (res.data.acknowledged) {
+                        reset();
                         Swal.fire({
                             title: 'Success!',
-                            text: 'Your blood request has been submitted.',
+                            text: 'Your blood request has been updated.',
                             icon: 'success',
                             confirmButtonText: 'OK'
                         });
@@ -64,12 +70,12 @@ const UpdateRequest = () => {
                         });
                     }
                 })
-            
             }
 
+            
     return (
         <div className="p-4">
-            <h1 className="text-3xl font-bold mb-6">Create New Donation Request</h1>
+            <h1 className="text-3xl font-bold mb-6">Update your Donation Info!</h1>
             <div className="card bg-base-100 shadow-xl p-6">
                 <form onSubmit={handleSubmit(onsubmit)}>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -84,12 +90,12 @@ const UpdateRequest = () => {
                         </div>
                         <div className="form-control">
                             <label className="label"><span className="label-text">Recipient Name</span></label>
-                            <input {...register("recipient_name", { required: true })} type="text" name="recipient_name" placeholder="Recipient Name" className="input input-bordered" required />
+                            <input {...register("recipient_name", { required: true })} type="text" defaultValue={recipient_name} name="recipient_name" placeholder="Recipient Name" className="input input-bordered" required />
                         </div>
                         <div className="form-control">
                             <label className="label"><span className="label-text">Recipient District</span></label>
-                            <select {...register("recipient_district", { required: true })} name="recipient_district" className="select select-bordered" onChange={handleDistrictChange} value={selectedDistrict} required>
-                                <option value="" disabled>Select District</option>
+                            <select defaultValue={recipient_district} {...register("recipient_district", { required: true })} name="recipient_district" className="select select-bordered" onChange={handleDistrictChange} value={selectedDistrict} required>
+                                <option value={''} disabled>Select District</option>
                                 {districts.map(district => (
                                     <option key={district.id} value={district.name}>
                                         {district.name}
@@ -144,7 +150,7 @@ const UpdateRequest = () => {
                         </div>
                     </div>
                     <div className="form-control mt-6">
-                        <button type="submit" className="btn btn-primary">Request Blood</button>
+                        <button type="submit" className="btn btn-primary">Update Request</button>
                     </div>
                 </form>
             </div>

@@ -1,4 +1,5 @@
 import React from 'react';
+import { NavLink } from 'react-router';
 import { Link } from 'react-router';
 
 const Table = ({ request }) => {
@@ -7,6 +8,7 @@ const Table = ({ request }) => {
 
     const handleEdit = () => {
         console.log(`Editing request with ID: ${_id}`);
+
     }
     return (
         <tr key={request._id}>
@@ -25,9 +27,9 @@ const Table = ({ request }) => {
             </td>
             <td>
                 <div className="flex gap-2">
-                    <button onClick={handleEdit} className="btn btn-sm btn-info">Edit</button>
+                    <button onClick={handleEdit} className="btn btn-sm btn-info"><NavLink to={`update-donation-request/${_id}`}>Edit</NavLink></button>
                     <button className="btn btn-sm btn-error">Delete</button>
-                    <Link to={`/dashboard/donation-request/${_id}`} className="btn btn-sm btn-primary">View</Link>
+                    <Link to={`/dashboard/request-details/${_id}`} className="btn btn-sm btn-primary">View</Link>
                 </div>
             </td>
         </tr>

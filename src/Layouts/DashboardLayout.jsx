@@ -1,19 +1,21 @@
-import React, { use, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { Outlet, Link } from 'react-router-dom';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import axios from 'axios';
 
 const DashboardLayout = () => {
-    const {user} = use(AuthContext)
+    const { user } = use(AuthContext)
     const [useer, setUseer] = useState(null)
 
-    axios.get(`http://localhost:5000/user?email=${user?.email}`)
-    .then((res)=>{
-        setUseer(res.data);
-    })
+    useEffect(() => {
+        axios.get(`http://localhost:5000/user?email=${user?.email}`)
+            .then((res) => {
+                setUseer(res.data);
+            })
 
+    }, [user?.email]);
     // console.log(useer);
- 
+
 
     return (
         <div className="drawer lg:drawer-open">

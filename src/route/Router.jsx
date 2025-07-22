@@ -16,6 +16,9 @@ import ContentManagement from "../pages/ContentManagement";
 import AddBlog from "../pages/AddBlog";
 import DashboardHome from "../pages/DashboardHome";
 import PrivateRoute from '../AuthProvider/PrivateRoute'
+import UpdateRequest from "../Components/UpdateRequest";
+import Loading from "../Components/Loading";
+import RequestDetailes from "../Components/RequestDetailes";
 
 const route = createBrowserRouter([
     {
@@ -82,6 +85,17 @@ const route = createBrowserRouter([
                 path: 'my-donation-requests',
                 loader: () => fetch('http://localhost:5000/donationRequests'),
                 Component: MyDonationRequests
+            },
+            {
+                path: 'update-donation-request/:id',
+                loader: ({params}) => fetch(`http://localhost:5000/donation-reqest/${params.id}`),
+                Component: UpdateRequest,
+                hydrateFallbackElement: <Loading></Loading>
+            },
+            {
+                path: 'request-details/:id',
+                loader: ({params}) => fetch(`http://localhost:5000/donation-reqest/${params.id}`),
+                Component: RequestDetailes
             }
         ]
     }
