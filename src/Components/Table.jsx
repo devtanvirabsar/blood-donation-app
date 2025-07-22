@@ -3,12 +3,12 @@ import { Link } from 'react-router';
 
 const Table = ({ request }) => {
     const {recipient_name,recipient_district,recipient_upazila,blood_group,donation_date,donation_time,_id} = request
+    // const navigate = useNavigate();
+
+    const handleEdit = () => {
+        console.log(`Editing request with ID: ${_id}`);
+    }
     return (
-
-
-
-
-
         <tr key={request._id}>
             <td>{recipient_name}</td>
             <td>{recipient_district}, {recipient_upazila}</td>
@@ -25,7 +25,7 @@ const Table = ({ request }) => {
             </td>
             <td>
                 <div className="flex gap-2">
-                    <button className="btn btn-sm btn-info">Edit</button>
+                    <button onClick={handleEdit} className="btn btn-sm btn-info">Edit</button>
                     <button className="btn btn-sm btn-error">Delete</button>
                     <Link to={`/dashboard/donation-request/${_id}`} className="btn btn-sm btn-primary">View</Link>
                 </div>

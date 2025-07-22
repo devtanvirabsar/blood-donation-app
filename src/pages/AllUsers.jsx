@@ -1,61 +1,53 @@
+import axios from 'axios';
 import React, { useEffect, useState } from 'react';
+import Tr from '../Components/Tr';
 
 const AllUsers = () => {
-    const [users, setUsers] = useState([]);
+    const [user, setUsers] = useState([]);
     const [filteredUsers, setFilteredUsers] = useState([]);
     const [filterStatus, setFilterStatus] = useState('all');
     const [currentPage, setCurrentPage] = useState(1);
     const usersPerPage = 5; // Number of users per page
 
     useEffect(() => {
-        fetch('/users.json')
-            .then(res => res.json())
-            .then(data => {
+        axios.get('http://localhost:5000/users')
+            .then((res) => {
+                const data = res.data;
                 setUsers(data);
                 setFilteredUsers(data);
-            });
+            })
     }, []);
 
     useEffect(() => {
         if (filterStatus === 'all') {
-            setFilteredUsers(users);
+            setFilteredUsers(user);
         } else {
-            setFilteredUsers(users.filter(user => user.status === filterStatus));
+            setFilteredUsers(user.filter(user => user.status === filterStatus));
         }
         setCurrentPage(1); // Reset to first page on filter change
-    }, [filterStatus, users]);
+    }, [filterStatus, user]);
 
     // Pagination logic
     const indexOfLastUser = currentPage * usersPerPage;
     const indexOfFirstUser = indexOfLastUser - usersPerPage;
     const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
-
     const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
-
     const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
-    const handleBlockUnblock = (userId, currentStatus) => {
+    const handleBlockUnblock = (userId) => {
         // In a real application, you would send a request to update user status
-        console.log(`User ${userId} status changed to ${currentStatus === 'active' ? 'blocked' : 'active'}`);
-        setUsers(prevUsers => prevUsers.map(user =>
-            user.id === userId ? { ...user, status: currentStatus === 'active' ? 'blocked' : 'active' } : user
-        ));
+        console.log(`User ${userId} status changed to`);
+       
     };
 
     const handleMakeVolunteer = (userId) => {
-        // In a real application, you would send a request to update user role
+
         console.log(`User ${userId} made volunteer`);
-        setUsers(prevUsers => prevUsers.map(user =>
-            user.id === userId ? { ...user, role: 'volunteer' } : user
-        ));
     };
 
     const handleMakeAdmin = (userId) => {
         // In a real application, you would send a request to update user role
         console.log(`User ${userId} made admin`);
-        setUsers(prevUsers => prevUsers.map(user =>
-            user.id === userId ? { ...user, role: 'admin' } : user
-        ));
     };
 
     return (
@@ -90,56 +82,11 @@ const AllUsers = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {currentUsers.map(user => (
-                                <tr key={user.id}>
-                                    <td>
-                                        <div className="avatar">
-                                            <div className="w-10 h-10 rounded-full">
-                                                <img src={user.avatar} alt="User Avatar" />
-                                            </div>
-                                        </div>
-                                    </td>
-                                    <td>{user.email}</td>
-                                    <td>{user.name}</td>
-                                    <td>{user.role}</td>
-                                    <td>{user.status}</td>
-                                    <td>
-                                        <div className="dropdown dropdown-end">
-                                            <div tabIndex={0} role="button" className="btn btn-sm">Actions</div>
-                                            <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
-                                                <li>
-                                                    <button
-                                                        onClick={() => handleBlockUnblock(user.id, user.status)}
-                                                        className="btn btn-sm btn-warning"
-                                                    >
-                                                        {user.status === 'active' ? 'Block' : 'Unblock'}
-                                                    </button>
-                                                </li>
-                                                {user.role === 'donor' && (
-                                                    <li>
-                                                        <button
-                                                            onClick={() => handleMakeVolunteer(user.id)}
-                                                            className="btn btn-sm btn-info"
-                                                        >
-                                                            Make Volunteer
-                                                        </button>
-                                                    </li>
-                                                )}
-                                                {(user.role === 'donor' || user.role === 'volunteer') && (
-                                                    <li>
-                                                        <button
-                                                            onClick={() => handleMakeAdmin(user.id)}
-                                                            className="btn btn-sm btn-success"
-                                                        >
-                                                            Make Admin
-                                                        </button>
-                                                    </li>
-                                                )}
-                                            </ul>
-                                        </div>
-                                    </td>
-                                </tr>
-                            ))}
+                            {currentUsers.map(user => <Tr user={user} 
+                            handleMakeVolunteer={handleMakeVolunteer} 
+                            handleMakeAdmin={handleMakeAdmin}
+                            handleBlockUnblock={handleBlockUnblock}
+                            ></Tr>)}
                         </tbody>
                     </table>
                 </div>

@@ -8,7 +8,7 @@ const Featured = () => {
             .then(res => res.json())
             .then(data => {
                 setFeatured(data);
-                console.log("Fetched featured data:", data);
+                
             });
     }, []);
 

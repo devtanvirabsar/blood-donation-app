@@ -60,7 +60,7 @@ const Registration = () => {
                 setValue("image", res.data.data.url);
                 setValue("role", 'user');
                 if (res.data.success) {
-                    console.log('Image uploaded successfully:', res.data.data.url, image);
+                    console.log('Image uploaded ');
                 } else {
                     console.error('Image upload failed:', res.data.message);
                 }
@@ -80,7 +80,7 @@ const Registration = () => {
                     displayName: data.name,
                     photoURL: data.image
                 })
-
+                
                 axios.post('http://localhost:5000/user', data)
                     .then(res => {
                        
