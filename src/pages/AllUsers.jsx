@@ -1,54 +1,47 @@
 import axios from 'axios';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import Tr from '../Components/Tr';
+import {  useQuery } from '@tanstack/react-query';
+import Loading from '../Components/Loading';
 
 const AllUsers = () => {
-    const [user, setUsers] = useState([]);
-    const [filteredUsers, setFilteredUsers] = useState([]);
-    const [filterStatus, setFilterStatus] = useState('all');
-    const [currentPage, setCurrentPage] = useState(1);
-    const usersPerPage = 5; // Number of users per page
+   
 
-    useEffect(() => {
-        axios.get('http://localhost:5000/users')
-            .then((res) => {
-                const data = res.data;
-                setUsers(data);
-                setFilteredUsers(data);
-            })
-    }, []);
-
-    useEffect(() => {
-        if (filterStatus === 'all') {
-            setFilteredUsers(user);
-        } else {
-            setFilteredUsers(user.filter(user => user.status === filterStatus));
+    const {data: users = [], isLoading} = useQuery({
+        queryKey: ['users'],
+        queryFn: async () =>{
+          const res =  await axios.get('http://localhost:5000/users');
+          return res.data
         }
-        setCurrentPage(1); // Reset to first page on filter change
-    }, [filterStatus, user]);
+    })
+
+
 
     // Pagination logic
-    const indexOfLastUser = currentPage * usersPerPage;
-    const indexOfFirstUser = indexOfLastUser - usersPerPage;
-    const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
-    const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
-    const paginate = (pageNumber) => setCurrentPage(pageNumber);
+    // const indexOfLastUser = currentPage * usersPerPage;
+    // const indexOfFirstUser = indexOfLastUser - usersPerPage;
+    // const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
+    // const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
+    // const paginate = (pageNumber) => setCurrentPage(pageNumber);
 
-    const handleBlockUnblock = (userId) => {
-        // In a real application, you would send a request to update user status
-        console.log(`User ${userId} status changed to`);
-       
-    };
+    // const handleBlockUnblock = (userId) => {
+    //     // In a real application, you would send a request to update user status
+    //     console.log(`User ${userId} status changed to`);
 
-    const handleMakeVolunteer = (userId) => {
+    // };
 
-        console.log(`User ${userId} made volunteer`);
-    };
+    // const handleMakeVolunteer = (userId) => {
 
-    const handleMakeAdmin = (userId) => {
-        // In a real application, you would send a request to update user role
-        console.log(`User ${userId} made admin`);
-    };
+    //     console.log(`User ${userId} made volunteer`);
+    // };
+
+    // const handleMakeAdmin = (userId) => {
+    //     // In a real application, you would send a request to update user role
+    //     console.log(`User ${userId} made admin`);
+    // };
+
+    if(isLoading) return <Loading></Loading>
+
 
     return (
         <div className="p-4">
@@ -59,8 +52,7 @@ const AllUsers = () => {
                 <select
                     id="filterStatus"
                     className="select select-bordered"
-                    value={filterStatus}
-                    onChange={(e) => setFilterStatus(e.target.value)}
+                   
                 >
                     <option value="all">All</option>
                     <option value="active">Active</option>
@@ -68,7 +60,7 @@ const AllUsers = () => {
                 </select>
             </div>
 
-            {currentUsers.length > 0 ? (
+            {users.length > 0 ? (
                 <div className="overflow-x-auto mb-4">
                     <table className="table w-full">
                         <thead>
@@ -82,10 +74,10 @@ const AllUsers = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {currentUsers.map(user => <Tr user={user} 
-                            handleMakeVolunteer={handleMakeVolunteer} 
-                            handleMakeAdmin={handleMakeAdmin}
-                            handleBlockUnblock={handleBlockUnblock}
+                            {users.map(user => <Tr user={user}
+                                // handleMakeVolunteer={handleMakeVolunteer}
+                                // handleMakeAdmin={handleMakeAdmin}
+                                // handleBlockUnblock={handleBlockUnblock}
                             ></Tr>)}
                         </tbody>
                     </table>
@@ -96,18 +88,7 @@ const AllUsers = () => {
                 </div>
             )}
 
-            {/* Pagination Controls */}
-            <div className="flex justify-center gap-2">
-                {[...Array(totalPages).keys()].map(number => (
-                    <button
-                        key={number + 1}
-                        onClick={() => paginate(number + 1)}
-                        className={`btn ${currentPage === number + 1 ? 'btn-active' : ''}`}
-                    >
-                        {number + 1}
-                    </button>
-                ))}
-            </div>
+            
         </div>
     );
 };

@@ -19,6 +19,7 @@ import PrivateRoute from '../AuthProvider/PrivateRoute'
 import UpdateRequest from "../Components/UpdateRequest";
 import Loading from "../Components/Loading";
 import RequestDetailes from "../Components/RequestDetailes";
+import AllDonationReq from "../Components/AllDonationReq";
 
 const route = createBrowserRouter([
     {
@@ -67,7 +68,8 @@ const route = createBrowserRouter([
             },
             {
                 path: 'all-blood-donation-request',
-                Component: MyDonationRequests // Admin has same view as donor for this
+                loader: ()=> fetch('http://localhost:5000/donationRequests'),
+                Component: AllDonationReq // Admin has same view as donor for this
             },
             {
                 path: 'content-management',

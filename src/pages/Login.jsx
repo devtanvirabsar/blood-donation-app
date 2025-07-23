@@ -1,6 +1,6 @@
 import React, { use } from 'react';
 import { useForm } from 'react-hook-form';
-import { NavLink } from 'react-router';
+import { NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 
 
@@ -8,12 +8,12 @@ import { AuthContext } from '../AuthProvider/AuthProvider';
 const Login = () => {
     const {register,handleSubmit, formState: { errors }} = useForm();
     const {login} = use(AuthContext)
-
+    const navigate = useNavigate();
     const onsubmit = (data) => {
-        console.log(data);
         login(data.email, data.password)
-            .then((result) => {
-                console.log("Login successful:", result);
+            .then(() => {
+                navigate('/');
+                
             })
             .catch((error) => {
                 console.error("Login failed:", error);
