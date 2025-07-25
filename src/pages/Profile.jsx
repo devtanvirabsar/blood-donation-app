@@ -13,6 +13,7 @@ const Profile = () => {
     const [currentUser, setCurrentUser] = useState(null);
     const [isEditing, setIsEditing] = useState(false);
     const [bloodGroup, setBloodGroup] = useState('');
+
     const handleEditToggle = () => {
         setIsEditing(!isEditing);
     };
@@ -63,59 +64,40 @@ const Profile = () => {
         const data = new FormData(form);
         const formObject = Object.fromEntries(data.entries());
         console.log(formObject);
-        // 
-        
+
+
 
 
     }
 
-    const notify = () => {
-        Swal.fire({
-            title: "Are you sure?",
-            text: "to update this!",
-            icon: "warning",
-            showCancelButton: true,
-            confirmButtonColor: "#3085d6",
-            cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, delete it!"
-        }).then((result) => {
-            if (result.isConfirmed) {
-                setIsEditing(!isEditing);
-                // setIsEditing(!isEditing);
-                Swal.fire({
-                    title: "updated!",
-                    text: "Your file has been deleted.",
-                    icon: "success"
-                });
-            }
-        });
-    }
+    // const notify = () => {
+    //     Swal.fire({
+    //         title: "Are you sure?",
+    //         text: "to update this!",
+    //         icon: "warning",
+    //         showCancelButton: true,
+    //         confirmButtonColor: "#3085d6",
+    //         cancelButtonColor: "#d33",
+    //         confirmButtonText: "Yes, delete it!"
+    //     }).then((result) => {
+    //         if (result.isConfirmed) {
+    //             setIsEditing(!isEditing);
+    //             // setIsEditing(!isEditing);
+    //             Swal.fire({
+    //                 title: "updated!",
+    //                 text: "Your file has been deleted.",
+    //                 icon: "success"
+    //             });
+    //         }
+    //     });
+    // }
 
     return (
-        // <>
-        //     <select
-        //         onChange={handleDistrictChange}
-        //         defaultValue="Pick a text editor" className="select select-primary">
-        //         <option disabled={true}>Pick a text editor</option>
-        //         {districs.map(distric => <option key={distric.id} value={distric.name}>{distric.name}</option>)}
-        //     </select>
-
-        //     <select defaultValue="Pick a text editor" className="select select-primary" disabled={!selectedDistrict}>
-        //         <option disabled={true}>Pick a text editor</option>
-        //         {
-        //             filteredUpazilas.map(upz => <option key={upz.id} value={upz.name}>{upz.name}</option>)
-        //         }
-        //     </select>
-        // </>
         <div className="container mx-auto p-4">
             <h1 className="text-3xl font-bold mb-6">User Profile</h1>
             <div className="card bg-base-100 shadow-xl p-6">
                 <div className="flex justify-end mb-4">
-                    {!isEditing ? (
-                        <button  className="btn btn-primary" onClick={handleEditToggle}>Edit</button>
-                    ) : (
-                        <button type='submit' form="profile-form" onClick={notify} className="btn btn-success">Save</button>
-                    )}
+
                 </div>
                 <div className="flex flex-col items-center mb-6">
                     <div className="avatar">
@@ -126,9 +108,7 @@ const Profile = () => {
                     <h2 className="text-xl font-semibold mt-4">{currentUser?.name}</h2>
                     <p className="text-gray-500">{currentUser?.email}</p>
                 </div>
-                <form onSubmit={()=>{
-                    handleUpdate
-                }} id="profile-form" className="space-y-4">
+                <form onSubmit={handleUpdate} className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="form-control">
                             <label className="label"><span className="label-text">Name</span></label>
@@ -196,7 +176,13 @@ const Profile = () => {
                             </select>
                         </div>
                     </div>
+                    
                 </form>
+                {!isEditing ? (
+                        <button type='button' className="btn btn-primary" onClick={handleEditToggle}>Edit</button>
+                    ) : (
+                        <button  type='submit' className="btn btn-success">Save</button>
+                    )}
             </div>
         </div>
     );

@@ -1,3 +1,4 @@
+import axios from 'axios';
 import React, { useEffect, useState } from 'react';
 
 const AdminDashboardHome = () => {
@@ -8,11 +9,13 @@ const AdminDashboardHome = () => {
 
     useEffect(() => {
         // Fetch total users
-        fetch('/users.json')
-            .then(res => res.json())
-            .then(data => {
-                setTotalUsers(data.filter(user => user.role === 'donor').length);
-            });
+        axios.get('http://localhost:5000/users')
+        .then(res =>{
+            const user = res.data
+            const donor = user.filter(u => u.role === 'donor')
+            setTotalUsers(donor);
+        })
+        
 
         // Fetch total donation requests
         fetch('/donationRequests.json')

@@ -1,46 +1,49 @@
 import axios from 'axios';
 import React from 'react';
 import Tr from '../Components/Tr';
-import {  useQuery } from '@tanstack/react-query';
+import { QueryClient, useQuery, useQueryClient } from '@tanstack/react-query';
 import Loading from '../Components/Loading';
 
 const AllUsers = () => {
-   
+    const queryClient = useQueryClient();
 
-    const {data: users = [], isLoading} = useQuery({
+    const { data: users = [], isLoading } = useQuery({
         queryKey: ['users'],
-        queryFn: async () =>{
-          const res =  await axios.get('http://localhost:5000/users');
-          return res.data
+        queryFn: async () => {
+            const res = await axios.get('http://localhost:5000/users');
+            return res.data
         }
     })
 
 
+    const handleBlock = async (id) => {
+        const action = 'block'
+        const res = await axios.patch(`http://localhost:5000/update-action?action=${action}&id=${id}`)
+        console.log(res.data);
+        queryClient.invalidateQueries(['users']);
+    };
 
-    // Pagination logic
-    // const indexOfLastUser = currentPage * usersPerPage;
-    // const indexOfFirstUser = indexOfLastUser - usersPerPage;
-    // const currentUsers = filteredUsers.slice(indexOfFirstUser, indexOfLastUser);
-    // const totalPages = Math.ceil(filteredUsers.length / usersPerPage);
-    // const paginate = (pageNumber) => setCurrentPage(pageNumber);
+    const handleUnblock = async (id) => {
+        const action = 'active'
+        const res = await axios.patch(`http://localhost:5000/update-action?action=${action}&id=${id}`)
+        console.log(res.data);
+        queryClient.invalidateQueries(['users']);
+    };
 
-    // const handleBlockUnblock = (userId) => {
-    //     // In a real application, you would send a request to update user status
-    //     console.log(`User ${userId} status changed to`);
+    const handleMakeVolunteer = async (id, role) => {
+        const res = await axios.patch(`http://localhost:5000/update-role?role=${role}&id=${id}`)
+        console.log(res.data);
+        queryClient.invalidateQueries(['users']);
+    }
 
-    // };
+    const handleMakeAdmin = async (id) => {
+        const role = 'admin'
+        const res = await axios.patch(`http://localhost:5000/update-role?role=${role}&id=${id}`)
+        console.log(res.data);
+        queryClient.invalidateQueries(['users']);
+    };
 
-    // const handleMakeVolunteer = (userId) => {
-
-    //     console.log(`User ${userId} made volunteer`);
-    // };
-
-    // const handleMakeAdmin = (userId) => {
-    //     // In a real application, you would send a request to update user role
-    //     console.log(`User ${userId} made admin`);
-    // };
-
-    if(isLoading) return <Loading></Loading>
+    if (isLoading) return <Loading></Loading>
 
 
     return (
@@ -52,7 +55,7 @@ const AllUsers = () => {
                 <select
                     id="filterStatus"
                     className="select select-bordered"
-                   
+
                 >
                     <option value="all">All</option>
                     <option value="active">Active</option>
@@ -75,9 +78,11 @@ const AllUsers = () => {
                         </thead>
                         <tbody>
                             {users.map(user => <Tr user={user}
-                                // handleMakeVolunteer={handleMakeVolunteer}
-                                // handleMakeAdmin={handleMakeAdmin}
-                                // handleBlockUnblock={handleBlockUnblock}
+                                key={user._id}
+                                handleMakeVolunteer={handleMakeVolunteer}
+                                handleMakeAdmin={handleMakeAdmin}
+                                handleBlock={handleBlock}
+                                handleUnblock={handleUnblock}
                             ></Tr>)}
                         </tbody>
                     </table>
@@ -88,7 +93,7 @@ const AllUsers = () => {
                 </div>
             )}
 
-            
+
         </div>
     );
 };

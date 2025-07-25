@@ -4,6 +4,8 @@ import Table from './Table';
 
 const AllDonationReq = () => {
     const currentRequests = useLoaderData()
+    
+    
     return (
         <table className="table w-full">
                         <thead>
@@ -19,7 +21,8 @@ const AllDonationReq = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {currentRequests.map(request => <Table key={request._id} request={request}></Table>)}
+                            {currentRequests.map(request => <Table key={request._id}
+                             request={request}></Table>)}
                         </tbody>
                     </table>
     );

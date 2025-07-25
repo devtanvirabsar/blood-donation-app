@@ -2,14 +2,19 @@ import React from 'react';
 import { NavLink } from 'react-router';
 import { Link } from 'react-router';
 
-const Table = ({ request }) => {
-    const {recipient_name,recipient_district,recipient_upazila,blood_group,donation_date,donation_time,_id} = request
-    // const navigate = useNavigate();
+const Table = ({ request,handleEdit }) => {
+    const {
+        recipient_name,
+        recipient_district,
+        recipient_upazila,
+        blood_group,
+        donation_date,
+        donation_time,
+        _id
+    } = request
+    
 
-    const handleEdit = () => {
-        console.log(`Editing request with ID: ${_id}`);
-
-    }
+    
     return (
         <tr key={request._id}>
             <td>{recipient_name}</td>
@@ -27,7 +32,7 @@ const Table = ({ request }) => {
             </td>
             <td>
                 <div className="flex gap-2">
-                    <button onClick={handleEdit} className="btn btn-sm btn-info"><NavLink to={`update-donation-request/${_id}`}>Edit</NavLink></button>
+                    <button onClick={()=>{handleEdit(_id)}} className="btn btn-sm btn-info"><NavLink to={`/dashboard/update-donation-request/:${_id}`}>Edit</NavLink></button>
                     <button className="btn btn-sm btn-error">Delete</button>
                     <Link to={`/dashboard/request-details/${_id}`} className="btn btn-sm btn-primary">View</Link>
                 </div>

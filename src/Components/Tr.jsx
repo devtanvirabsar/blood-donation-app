@@ -1,7 +1,7 @@
 import React from 'react';
 
-const Tr = ({ user, handleMakeAdmin, handleBlockUnblock, handleMakeVolunteer }) => {
-   
+const Tr = ({ user, handleMakeAdmin, handleBlock, handleMakeVolunteer,handleUnblock }) => {
+   const volunteer = 'volunteer'
     return (
         <tr>
             <td>
@@ -20,19 +20,23 @@ const Tr = ({ user, handleMakeAdmin, handleBlockUnblock, handleMakeVolunteer }) 
                     <div tabIndex={0} role="button" className="btn btn-sm">Actions</div>
                     <ul tabIndex={0} className="dropdown-content z-[1] menu p-2 shadow bg-base-100 rounded-box w-52">
                         <li>
-                            <button
-                                onClick={() => handleBlockUnblock(user._id, user.status)}
-                                className="btn btn-sm btn-warning"
-                            >
-                                {user.status === 'active' ? 'Block' : 'Unblock'}
-                            </button>
+                            {
+                                user.action === 'block'? 
+                                <button onClick={()=>{handleUnblock(user._id)}} className="btn btn-sm btn-success">unblock</button> : 
+                                <button onClick={()=>{handleBlock(user._id)}} className="btn btn-sm btn-success">block</button>
+                            }
+                             {/* <button
+                            //     onClick={() => handleBlock(user._id, user.action)}
+                            //     className="btn btn-sm btn-warning"
+                            // >
+                            //     {user.action === 'active' ? 'Block' : 'Unblock'}
+                            // </button> */}
                         </li>
                         {user.role === 'donor' && (
                             <li>
                                 <button
-                                    onClick={() => handleMakeVolunteer(user._id)}
-                                    className="btn btn-sm btn-info"
-                                >
+                                    onClick={() => handleMakeVolunteer( user._id,volunteer)}
+                                    className="btn btn-sm btn-info">
                                     Make Volunteer
                                 </button>
                             </li>
@@ -40,9 +44,8 @@ const Tr = ({ user, handleMakeAdmin, handleBlockUnblock, handleMakeVolunteer }) 
                         {(user.role === 'donor' || user.role === 'volunteer') && (
                             <li>
                                 <button
-                                    onClick={() => handleMakeAdmin(user.id)}
-                                    className="btn btn-sm btn-success"
-                                >
+                                    onClick={() => handleMakeAdmin(user._id)}
+                                    className="btn btn-sm btn-success">
                                     Make Admin
                                 </button>
                             </li>
