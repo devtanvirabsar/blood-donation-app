@@ -10,19 +10,23 @@ const DashboardHome = () => {
     const data = useLoaderData(); // Loader data from route
     const { user } = useContext(AuthContext); // Logged-in user info
     const [mainUser, setMainUser] = useState(null); // To store role-based user info
+    const [role,setRole] = useState('')
 
     // Fetch user details (like role) from backend using email
     useEffect(() => {
         if (user?.email) {
             axios.get(`http://localhost:5000/user?email=${user.email}`)
                 .then(res => {
-                    setMainUser(res.data); // set user info (with role)
+                    setMainUser(res.data);
+                    setRole(res.data.role); // set user info (with role)
                 })
                 .catch(err => {
                     console.error('Error fetching user:', err);
                 });
         }
     }, [user?.email]);
+
+    // console.log(mainUser.role);
 
     // Show loading UI until user data comes
     if (!mainUser) {
@@ -32,7 +36,7 @@ const DashboardHome = () => {
     // Conditional rendering based on user role
     switch (mainUser.role) {
         case 'donor':
-            return <DonorDashboardHome data={data} />;
+            return <DonorDashboardHome role={role} data={data} />;
         case 'admin':
         case 'volunteer':
             return <AdminDashboardHome />;

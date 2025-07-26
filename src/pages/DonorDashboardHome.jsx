@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import Table from '../Components/Table';
 
-const DonorDashboardHome = ({ data }) => {
+const DonorDashboardHome = ({ data, role }) => {
     const { user } = useContext(AuthContext);
     const userName = user?.displayName || 'Donor';
 
@@ -36,7 +36,7 @@ const DonorDashboardHome = ({ data }) => {
                             </thead>
                             <tbody>
                                 {recentRequests.map(request => (
-                                    <Table key={request._id} request={request} />
+                                    <Table key={request._id}  role={role} request={request} />
                                 ))}
                             </tbody>
                         </table>

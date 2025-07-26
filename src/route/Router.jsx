@@ -18,9 +18,12 @@ import DashboardHome from "../pages/DashboardHome";
 import PrivateRoute from '../AuthProvider/PrivateRoute'
 import UpdateRequest from "../Components/UpdateRequest";
 import Loading from "../Components/Loading";
-import RequestDetailes from "../Components/RequestDetailes";
+import RequestDetailes from "../pages/RequestDetails";
 import AllDonationReq from "../Components/AllDonationReq";
+import DonationRequests from "../pages/DonationRequests";
 
+
+// https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-devtanvirabsar.git
 const route = createBrowserRouter([
     {
         path: '/',
@@ -37,6 +40,14 @@ const route = createBrowserRouter([
             {
                 path: '/register',
                 Component: Registration
+            },
+            {
+                path: '/donation-requests',
+                Component: DonationRequests
+            },
+            {
+                path: '/donation-requests/Detailes',
+                Component: RequestDetailes
             },
             {
                 path: '/blog',
@@ -84,7 +95,6 @@ const route = createBrowserRouter([
             },
             {
                 path: 'my-donation-requests',
-                loader: () => fetch('http://localhost:5000/donationRequests'),
                 Component: MyDonationRequests
             },
             {

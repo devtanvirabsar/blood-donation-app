@@ -19,13 +19,19 @@ const AllDonationReq = () => {
         queryFn: fetchRequests,
     });
 
+ 
     const handleDelete = async (id) => {
+        
         await axios.delete(`http://localhost:5000/delete-request/${id}`);
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
 
     const handleProcess = async (id) => {
-        await axios.patch(`http://localhost:5000/update-status/${id}?status=Inprocess`);
+        await axios.patch(`http://localhost:5000/update-status/${id}?status=Inprocess`)
+        queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
+    };
+    const handleCancel = async (id) => {
+        await axios.patch(`http://localhost:5000/update-status/${id}?status=pending`)
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
     
@@ -60,6 +66,7 @@ const AllDonationReq = () => {
                     handleDelete={handleDelete}
                     role={role}
                     handleProcess={handleProcess}
+                    handleCancel={handleCancel}
                     ></Table>)}
             </tbody>
         </table>

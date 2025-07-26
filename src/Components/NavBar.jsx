@@ -5,9 +5,9 @@ import { AuthContext } from '../AuthProvider/AuthProvider';
 const NavBar = () => {
     const {user,Logout} = use(AuthContext)
     const navLinks = <>
-        <li><a>Home</a></li>
-        <li><a>About Us</a></li>
-        <li><a>Contact</a></li>
+        <li><NavLink to={'/'}>Home</NavLink></li>
+        <li><NavLink to={'/donation-requests'}>Donation Requests</NavLink></li>
+        <li><NavLink to={'/blog'}>Blog</NavLink></li>
     </>
 
     return (

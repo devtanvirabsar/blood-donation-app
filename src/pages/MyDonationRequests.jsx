@@ -1,35 +1,31 @@
 import React, { useContext, useEffect, useState } from 'react';
-import { Link, useLoaderData } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import Table from '../Components/Table';
-import { useQuery } from '@tanstack/react-query';
+import { QueryClient, useQuery } from '@tanstack/react-query';
 import axios from 'axios';
+import Loading from '../Components/Loading';
+
 
 const MyDonationRequests = () => {
-    const data = useLoaderData();
+
     const { user } = useContext(AuthContext);
     const [allRequests, setAllRequests] = useState([]);
     const [filteredRequests, setFilteredRequests] = useState([]);
     const [filterStatus, setFilterStatus] = useState('all');
     const [currentPage, setCurrentPage] = useState(1);
     const requestsPerPage = 5;
+    const [role, setRole] = useState('')
 
-    const {data: request} = useQuery({
+    const { data: request = [], isLoading } = useQuery({
         queryKey: ['donationRequests', user?.email],
-        queryFn: async () =>{
+        queryFn: async () => {
             const res = await axios.get('http://localhost:5000/donationRequests');
             return res.data;
         }
     })
-    console.log(request, 'hello');
 
-    useEffect(() => {
-        if (user?.displayName) {
-            const userRequests = data.filter(req => req.name === user.displayName);
-            setAllRequests(userRequests);
-            setFilteredRequests(userRequests);
-        }
-    }, [data, user?.displayName]);
+   
 
     useEffect(() => {
         if (filterStatus === 'all') {
@@ -40,12 +36,38 @@ const MyDonationRequests = () => {
         setCurrentPage(1);
     }, [filterStatus, allRequests]);
 
+    useEffect(() => {
+        axios.get(`http://localhost:5000/user?email=${user?.email}`)
+        .then(res =>{
+            setRole(res.data.role);
+        })
+        const userRequests = request.filter(req => req.name === user.displayName)
+        setAllRequests(userRequests);
+    }, [user, request,role])
+
     const indexOfLastRequest = currentPage * requestsPerPage;
     const indexOfFirstRequest = indexOfLastRequest - requestsPerPage;
     const currentRequests = filteredRequests.slice(indexOfFirstRequest, indexOfLastRequest);
     const totalPages = Math.ceil(filteredRequests.length / requestsPerPage);
     const paginate = (pageNumber) => setCurrentPage(pageNumber);
+    
+     const handleDone = async (id) =>{
+        await axios.patch(`http://localhost:5000/update-status/${id}?status=Done`)
+        .then(res => {
+            console.log(res.data);
+        })
+        QueryClient.invalidateQueries(['donationRequests']);
+        
+    }
+    const handlecancel = async(id )=>{
+       await axios.patch(`http://localhost:5000/update-status/${id}?status=Cancel`)
+        .then(res => {
+            console.log(res.data);
+        })
+        QueryClient.invalidateQueries(['donationRequests']);
+    }
 
+    if (isLoading) return <Loading></Loading>
     return (
         <div className="p-4">
             <h1 className="text-3xl font-bold mb-6">My Donation Requests</h1>
@@ -82,7 +104,9 @@ const MyDonationRequests = () => {
                             </tr>
                         </thead>
                         <tbody>
-                            {currentRequests.map(request => <Table key={request._id} request={request}></Table>)}
+                            {currentRequests.map(request => <Table role={role} key={request._id}
+                             request={request} handleDone={handleDone} handlecancel={handlecancel}
+                            ></Table>)}
                         </tbody>
                     </table>
                 </div>
