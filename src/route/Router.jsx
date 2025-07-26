@@ -68,7 +68,6 @@ const route = createBrowserRouter([
             },
             {
                 path: 'all-blood-donation-request',
-                loader: ()=> fetch('http://localhost:5000/donationRequests'),
                 Component: AllDonationReq // Admin has same view as donor for this
             },
             {

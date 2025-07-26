@@ -13,16 +13,15 @@ const AdminDashboardHome = () => {
         .then(res =>{
             const user = res.data
             const donor = user.filter(u => u.role === 'donor')
-            setTotalUsers(donor);
+            setTotalUsers(donor.length);
         })
         
-
+        axios.get('http://localhost:5000/donationRequests')
+        .then(res => {
+            setTotalDonationRequests(res.data.length);
+        })
         // Fetch total donation requests
-        fetch('/donationRequests.json')
-            .then(res => res.json())
-            .then(data => {
-                setTotalDonationRequests(data.length);
-            });
+        
     }, []);
 
     return (

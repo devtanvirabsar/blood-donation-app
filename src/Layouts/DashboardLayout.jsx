@@ -1,4 +1,5 @@
 import React, { use, useEffect, useState } from 'react';
+import { FaBars } from "react-icons/fa";
 import { Outlet, Link } from 'react-router-dom';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import axios from 'axios';
@@ -51,7 +52,7 @@ const DashboardLayout = () => {
             </div>
             <div className="drawer-content p-4 w-full min-h-screen">
                 {/* Page content here */}
-                <label htmlFor="my-drawer-2" className="btn btn-primary drawer-button lg:hidden mb-4">Open drawer</label>
+                <label htmlFor="my-drawer-2" className="btn btn-primary drawer-button lg:hidden mb-4"><FaBars size={20} /></label>
                 <Outlet />
             </div>
         </div>

@@ -46,6 +46,7 @@ const CreateDonationRequest = () => {
 
 
     const onsubmit = (data) => {
+        data.status = 'pending'
         axios.post('http://localhost:5000/donation-requests', data)
             .then(res => {
                 
