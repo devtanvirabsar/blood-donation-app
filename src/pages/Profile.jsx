@@ -1,191 +1,104 @@
-import React, { use, useEffect, useState } from 'react';
+
+import React, { use,  useRef, useState } from 'react';
+import { FaUser, FaEnvelope, FaMapMarkerAlt, FaTint, FaEdit, FaSave } from 'react-icons/fa';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import axios from 'axios';
-import Swal from 'sweetalert2';
-
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import Loading from '../Components/Loading';
 
 const Profile = () => {
-    const { user } = use(AuthContext);
-    const [districs, setDistrics] = useState([]);
-    const [upazilas, setUpazilas] = useState([]);
-    const [selectedDistrict, setSelectedDistrict] = useState('');
-    const [filteredUpazilas, setFilteredUpazilas] = useState([]);
-    const [currentUser, setCurrentUser] = useState(null);
-    const [isEditing, setIsEditing] = useState(false);
-    const [bloodGroup, setBloodGroup] = useState('');
+  const { user } = use(AuthContext)
+  const [isEditing, setIsEditing] = useState(false);
+  const nameRef = useRef(null);
+  const districtRef = useRef(null);
+  const upazilaRef = useRef(null);
+  const bloodGroupRef = useRef(null);
+  // const [userInfo, setUserIn] = useState({})
 
-    const handleEditToggle = () => {
-        setIsEditing(!isEditing);
-    };
+ const queryClient = useQueryClient();
 
-    useEffect(() => {
-
-
-        axios.get(`/districs.json`)
-            .then(res => {
-                setDistrics(res.data[2].data);
-            })
-
-        axios.get('/upozelas.json')
-            .then(res => {
-                const upazilas = res.data[2].data;
-
-                setUpazilas(upazilas);
-            })
-
-        axios.get(`http://localhost:5000/user?email=${user.email}`)
-            .then(res => {
-                setCurrentUser(res.data);
-                setBloodGroup(res.data.bloodGroup);
-            })
-
-    }, [user])
-
-    //   upz.district_id
-
-    const handleDistrictChange = (e) => {
-        const selected = e.target.value;
-        setSelectedDistrict(selected);
-
-        const destrictObj = districs.find(distric => distric.name === selected);
-        if (destrictObj) {
-            const relatedUpozelas = upazilas.filter(upz => upz.district_id === destrictObj.id);
-            setFilteredUpazilas(relatedUpozelas);
-
-        } else {
-            setFilteredUpazilas([]);
-        }
-    }
-    const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
-
-    const handleUpdate = (e) => {
-        e.preventDefault();
-        const form = e.target;
-        const data = new FormData(form);
-        const formObject = Object.fromEntries(data.entries());
-        console.log(formObject);
+const { data: userInfo = {}, isLoading } = useQuery({
+  queryKey: ['user', user?.email],
+  queryFn: async () => {
+    const res = await axios.get(`http://localhost:5000/user?email=${user?.email}`);
+    return res.data;
+  },
+  enabled: !!user?.email, // only run if email exists
+});
 
 
-
+  const toggleEdit = async () => {
+    setIsEditing(!isEditing);
+    if (isEditing) {
+      const data = {
+        name: nameRef.current.value,
+        district: districtRef.current.value,
+        upozela: upazilaRef.current.value,
+        bloodGroup: bloodGroupRef.current.value
+      }
+      await axios.patch(`http://localhost:5000/update-user?email=${user?.email}`, data)
+       queryClient.invalidateQueries(['user', user?.email]);
 
     }
+  };
+  if(isLoading) return <Loading></Loading>
 
-    // const notify = () => {
-    //     Swal.fire({
-    //         title: "Are you sure?",
-    //         text: "to update this!",
-    //         icon: "warning",
-    //         showCancelButton: true,
-    //         confirmButtonColor: "#3085d6",
-    //         cancelButtonColor: "#d33",
-    //         confirmButtonText: "Yes, delete it!"
-    //     }).then((result) => {
-    //         if (result.isConfirmed) {
-    //             setIsEditing(!isEditing);
-    //             // setIsEditing(!isEditing);
-    //             Swal.fire({
-    //                 title: "updated!",
-    //                 text: "Your file has been deleted.",
-    //                 icon: "success"
-    //             });
-    //         }
-    //     });
-    // }
-
-    return (
-        <div className="container mx-auto p-4">
-            <h1 className="text-3xl font-bold mb-6">User Profile</h1>
-            <div className="card bg-base-100 shadow-xl p-6">
-                <div className="flex justify-end mb-4">
-
-                </div>
-                <div className="flex flex-col items-center mb-6">
-                    <div className="avatar">
-                        <div className="w-24 rounded-full">
-                            <img src={currentUser?.image} alt="User Avatar" />
-                        </div>
-                    </div>
-                    <h2 className="text-xl font-semibold mt-4">{currentUser?.name}</h2>
-                    <p className="text-gray-500">{currentUser?.email}</p>
-                </div>
-                <form onSubmit={handleUpdate} className="space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div className="form-control">
-                            <label className="label"><span className="label-text">Name</span></label>
-                            <input defaultValue={currentUser?.name} name='name' type="text" className="input input-bordered" disabled={!isEditing} />
-
-                        </div>
-                        <div className="form-control">
-                            <label className="label"><span className="label-text">Email</span></label>
-                            <input defaultValue={currentUser?.email} name='email' type="email" className="input input-bordered" disabled />
-                        </div>
-                        <div className="form-control">
-                            <label className="label"><span className="label-text">Blood Group</span></label>
-                            <select
-                                name='bloodGroup'
-                                className="select select-bordered"
-                                defaultValue={bloodGroup}
-                                disabled={!isEditing}
-                            >
-                                <option disabled value="">{bloodGroup}</option>
-                                {
-                                    bloodGroups.map(group => <option key={group} value={group}>{group}</option>)
-                                }
-                            </select>
-
-                        </div>
-                        <div className="form-control">
-                            <label className="label">
-                                <span className="label-text">District</span>
-                            </label>
-                            <select
-                                name='district'
-                                disabled={!isEditing}
-                                className="select select-bordered"
-                                onChange={handleDistrictChange}
-                                defaultValue={currentUser?.district}
-
-                            >
-                                <option disabled value="">select</option>
-                                {districs.map(district => (
-                                    <option key={district.id} value={district.name}>
-                                        {district.name}
-                                    </option>
-                                ))}
-                            </select>
-
-                        </div>
-
-                        <div className="form-control">
-                            <label className="label">
-                                <span className="label-text">Upazila</span>
-                            </label>
-                            <select
-                                className="select select-bordered"
-                                defaultValue={currentUser?.upazila}
-                                name='upazila'
-                                // disabled={!selectedDistrict}
-                                disabled={!isEditing}
-                            >
-                                <option disabled defaultValue={currentUser?.upazila}>{currentUser?.upazila}</option>
-                                {filteredUpazilas.map(upazila => (
-                                    <option key={upazila.id} value={upazila.name}>
-                                        {upazila.name}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                    </div>
-                    
-                </form>
-                {!isEditing ? (
-                        <button type='button' className="btn btn-primary" onClick={handleEditToggle}>Edit</button>
-                    ) : (
-                        <button  type='submit' className="btn btn-success">Save</button>
-                    )}
-            </div>
+  return (
+    <div className="bg-gray-100 min-h-screen p-4 sm:p-6 lg:p-8">
+      <div className="max-w-2xl mx-auto bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <div className="relative">
+          <div className="h-48 bg-cover bg-center" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1549989476-69a92fa57c36?q=80&w=2070&auto=format&fit=crop')" }}></div>
+          <img src={userInfo.image} alt="User Avatar" className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-1/2 w-[25%] h-32 rounded-full border-8 border-white shadow-lg" />
         </div>
-    );
+        <div className="pt-20 p-6 text-center">
+          <h2 className="text-3xl font-bold text-gray-800">{userInfo.name}</h2>
+          <p className="text-gray-500">{userInfo.email}</p>
+        </div>
+        <div className="p-6">
+          <div className="flex justify-end mb-4">
+            <button type='submit' onClick={toggleEdit} className={`btn ${isEditing ? 'btn-secondary' : 'btn-primary'} gap-2`}>
+              {isEditing ? <FaSave /> : <FaEdit />}
+              {isEditing ? 'Save' : 'Edit Profile'}
+            </button>
+          </div>
+          <form className="space-y-4">
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text flex items-center gap-2"><FaUser />Name</span>
+              </label>
+              <input type="text" ref={nameRef} name="name" defaultValue={userInfo.name} className="input input-bordered w-full" disabled={!isEditing} />
+            </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text flex items-center gap-2"><FaEnvelope />Email</span>
+              </label>
+              <input type="email" name="email" defaultValue={userInfo.email} className="input input-bordered w-full" disabled />
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text flex items-center gap-2"><FaMapMarkerAlt />District</span>
+                </label>
+                <input type="text" ref={districtRef} name="district" defaultValue={userInfo.district} className="input input-bordered w-full" disabled={!isEditing} />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text flex items-center gap-2"><FaMapMarkerAlt />Upazila</span>
+                </label>
+                <input type="text" ref={upazilaRef} name="upazila" defaultValue={userInfo.upazila} className="input input-bordered w-full" disabled={!isEditing} />
+              </div>
+            </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text flex items-center gap-2"><FaTint className='text-red-500' />Blood Group</span>
+              </label>
+              <input type="text" name="bloodGroup" ref={bloodGroupRef} defaultValue={userInfo.bloodGroup} className="input input-bordered w-full" disabled={!isEditing} />
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Profile;

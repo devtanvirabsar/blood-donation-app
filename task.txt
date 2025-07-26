@@ -1,9 +1,11 @@
-
-
-8. Blood Donation Request Details Page( )
-This page will have all of the information that was provided during creation of a donation request. (you will find on the → Create Donation Request Page)
-Below that information will have a donate button. And by clicking on the button will open a modal with a form and confirm button
-The form will have following input fields
-donor name(read only - logged in user name)
-donor email(read only - logged in user email)
-By confirming donation the status for the donation will be changed pending to inprogress
+Profile Page
+Route: /dashboard/profile
+Every user(admin, donner, or volunteer) will have a profile page.
+ From where the user is able to see his name, email, avatar, address(district, upazila),
+  blood group and able to update profile information. 
+  [ use a form to show all the information and keep an edit button on top of the form. 
+  Initially the form will not be editable. While the edit button will be clicked then the form will be editable 
+  and will appear a save button to save updated data to the database.
+   After saving the updated data the form will go back to its initial state.
+    It means again an edit button will appear on top of the form and form will be not editable. Keep in mind,
+     the email will not be editable even after clicking on the edit button.]
