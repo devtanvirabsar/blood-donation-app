@@ -1,19 +1,14 @@
 
 import React from 'react';
 import { FaUser, FaMapMarkerAlt, FaTint, FaCalendarAlt, FaClock } from 'react-icons/fa';
+import { useLoaderData } from 'react-router';
 
 const RequestDetails = () => {
-  // Fake data for demonstration
-  const requestDetails = {
-    recipientName: 'John Doe',
-    bloodGroup: 'A+',
-    location: 'Dhaka Medical College, Dhaka',
-    fullAddress: 'Dhaka Medical College Hospital, 100 Ramna, Dhaka 1000',
-    date: '2024-08-15',
-    time: '10:00 AM',
-    reason: 'Scheduled for a major heart surgery and requires immediate blood transfusion. Your help can save a life.',
-    contact: '+8801712345678'
-  };
+
+  const {recipient_name,blood_group,hospital_name,
+    recipient_district,donation_date,donation_time,request_message
+} = useLoaderData()
+
 
   return (
     <div className="bg-gray-100 min-h-screen p-4 sm:p-6 lg:p-8">
@@ -31,12 +26,12 @@ const RequestDetails = () => {
               </div>
               <div className="ml-4">
                 <p className="text-sm text-gray-600">Recipient Name</p>
-                <h2 className="text-2xl font-bold text-gray-800">{requestDetails.recipientName}</h2>
+                <h2 className="text-2xl font-bold text-gray-800">{recipient_name}</h2>
               </div>
             </div>
             <div className="text-center md:text-right">
               <p className="text-sm text-gray-600">Required Blood Group</p>
-              <p className="text-5xl font-extrabold text-red-500">{requestDetails.bloodGroup}</p>
+              <p className="text-5xl font-extrabold text-red-500">{blood_group}</p>
             </div>
           </div>
 
@@ -46,21 +41,21 @@ const RequestDetails = () => {
               <div className="space-y-3">
                 <div className="flex items-center">
                   <FaMapMarkerAlt className="text-red-500 mr-3" />
-                  <span><span className="font-semibold">Location:</span> {requestDetails.location}</span>
+                  <span><span className="font-semibold">Location:</span> {hospital_name}, {recipient_district}</span>
                 </div>
                 <div className="flex items-center">
                   <FaCalendarAlt className="text-red-500 mr-3" />
-                  <span><span className="font-semibold">Date:</span> {requestDetails.date}</span>
+                  <span><span className="font-semibold">Date:</span> {donation_date}</span>
                 </div>
                 <div className="flex items-center">
                   <FaClock className="text-red-500 mr-3" />
-                  <span><span className="font-semibold">Time:</span> {requestDetails.time}</span>
+                  <span><span className="font-semibold">Time:</span> {donation_time}</span>
                 </div>
               </div>
             </div>
             <div className="bg-gray-50 p-4 rounded-lg">
                <h3 className="font-bold text-lg mb-4 text-gray-700 border-b pb-2">Reason for Donation</h3>
-               <p className="text-gray-600">{requestDetails.reason}</p>
+               <p className="text-gray-600">{request_message}</p>
             </div>
           </div>
           
