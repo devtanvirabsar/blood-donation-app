@@ -1,44 +1,57 @@
 
 import axios from 'axios';
 import React, { useState } from 'react';
+import Swal from 'sweetalert2';
 
 // const url = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_blog_img_key}`
 
 
 const AddBlog = () => {
-const [image, setImage] = useState('')
+    const [image, setImage] = useState('')
 
 
     const handelImg = async (e) => {
-       const file = e.target.files[0];
+        const file = e.target.files[0];
         const formdata = new FormData();
-        formdata.append('image', file);
-        const url = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_blog_img_key}`
-        await axios.post(url, formdata)
-            .then(res => {
-                console.log(res)
-                setImage(res.data.data.url);
-              
-                if (res.data.success) {
-                    console.log('Image uploaded ');
-                } else {
-                    console.error('Image upload failed:', res.data.message);
-                }
-            })
-            .catch(err => {
-                console.error('Error uploading image:', err);
-            });
-    }
-    console.log(image);
+        formdata.append('file', file);
+        formdata.append('upload_preset', 'regester-img')
+        formdata.append('cloud_name', 'dcc3yu4ae')
+        // const url = `https://api.cloudinary.com/v1_1/dcc3yu4ae/image/upload`
 
-    const handleSubmit = (e) => {
+        try {
+            const res = await axios.post(`https://api.cloudinary.com/v1_1/dcc3yu4ae/image/upload`, formdata)
+            console.log(res);
+            if (res.data.secure_url) {
+                setImage(res.data.secure_url); // Use secure_url
+                console.log('Image uploaded:', res.data.secure_url);
+            } else {
+                console.error('Image upload failed:', res.data);
+            }
+        } catch (err) {
+            console.log(err);
+        }
+
+    }
+
+
+    const handleSubmit = async (e) => {
         e.preventDefault();
         const formData = new FormData(e.target);
         const data = Object.fromEntries(formData.entries());
+        data.thumbnail = image;
         data.status = "draft"; // Default status for new blogs
-        console.log("New Blog Data:", data);
-        alert("Blog added successfully!");
-        e.target.reset();
+
+
+        const res = await axios.post(`http://localhost:5000/addblog`, data)
+        if (res.data.acknowledged) {
+            Swal.fire({
+                title: "Blog posted successfully!",
+                icon: "success",
+                draggable: true
+            });
+            e.target.reset();
+        }
+
     };
 
 

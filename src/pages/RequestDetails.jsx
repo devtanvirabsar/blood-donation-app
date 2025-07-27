@@ -1,14 +1,19 @@
 
-import React from 'react';
+import React, { useState } from 'react';
 import { FaUser, FaMapMarkerAlt, FaTint, FaCalendarAlt, FaClock } from 'react-icons/fa';
 import { useLoaderData } from 'react-router';
+import DonationModal from '../Components/DonationModal';
 
 const RequestDetails = () => {
 
-  const {recipient_name,blood_group,hospital_name,
-    recipient_district,donation_date,donation_time,request_message
-} = useLoaderData()
+  const request = useLoaderData()
+  const  { recipient_name, blood_group, hospital_name,
+    recipient_district, donation_date, donation_time, request_message
+  } = request
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const openModal = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
 
   return (
     <div className="bg-gray-100 min-h-screen p-4 sm:p-6 lg:p-8">
@@ -54,13 +59,14 @@ const RequestDetails = () => {
               </div>
             </div>
             <div className="bg-gray-50 p-4 rounded-lg">
-               <h3 className="font-bold text-lg mb-4 text-gray-700 border-b pb-2">Reason for Donation</h3>
-               <p className="text-gray-600">{request_message}</p>
+              <h3 className="font-bold text-lg mb-4 text-gray-700 border-b pb-2">Reason for Donation</h3>
+              <p className="text-gray-600">{request_message}</p>
             </div>
           </div>
-          
+
           <div className="mt-8 text-center">
-            <button className="btn btn-primary btn-lg w-full md:w-auto">
+            {isModalOpen && <DonationModal request={request}  onClose={closeModal} />}
+            <button onClick={openModal} className="btn btn-primary btn-lg w-full md:w-auto">
               Donate Now
             </button>
             <p className="text-xs text-gray-500 mt-2">You will be redirected to a page with contact information.</p>

@@ -49,14 +49,17 @@ const route = createBrowserRouter([
             {
                 path: '/donation-requests/Detailes/:id',
                 loader: ({params}) => fetch(`http://localhost:5000/donation-reqest/${params.id}`),
-                Component: RequestDetailes
+                element: <PrivateRoute><RequestDetailes></RequestDetailes></PrivateRoute>,
+                hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: '/blog',
+                loader: ()=> fetch('http://localhost:5000/blogs'),
                 Component: Blog
             },
             {
                 path: '/blog/:id',
+                loader: ({params}) => fetch(`http://localhost:5000/blogs/${params.id}`),
                 Component: BlogDetails
             }
         ]
