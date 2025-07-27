@@ -3,7 +3,7 @@ import axios from 'axios';
 import React, { useState } from 'react';
 import Swal from 'sweetalert2';
 
-// const url = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_blog_img_key}`
+
 
 
 const AddBlog = () => {
@@ -16,7 +16,7 @@ const AddBlog = () => {
         formdata.append('file', file);
         formdata.append('upload_preset', 'regester-img')
         formdata.append('cloud_name', 'dcc3yu4ae')
-        // const url = `https://api.cloudinary.com/v1_1/dcc3yu4ae/image/upload`
+        
 
         try {
             const res = await axios.post(`https://api.cloudinary.com/v1_1/dcc3yu4ae/image/upload`, formdata)

@@ -21,6 +21,7 @@ import Loading from "../Components/Loading";
 import RequestDetailes from "../pages/RequestDetails";
 import AllDonationReq from "../Components/AllDonationReq";
 import DonationRequests from "../pages/DonationRequests";
+import EditBlog from "../Components/EditBlog";
 
 
 // https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-devtanvirabsar.git
@@ -93,6 +94,10 @@ const route = createBrowserRouter([
             {
                 path: 'content-management/add-blog',
                 Component: AddBlog
+            },
+            {
+                path: 'content-management/edit-blog/:id',
+                Component: EditBlog
             },
             {
                 path: 'create-donation-request',

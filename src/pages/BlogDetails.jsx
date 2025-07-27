@@ -4,7 +4,7 @@ import { useLoaderData } from 'react-router';
 
 const BlogDetails = () => {
     const blog = useLoaderData()
-    console.log(blog);
+    
     if (!blog) {
         return <Loading></Loading>
     }
