@@ -10,6 +10,7 @@ const RequestDetails = () => {
   const  { recipient_name, blood_group, hospital_name,
     recipient_district, donation_date, donation_time, request_message
   } = request
+
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   const openModal = () => setIsModalOpen(true);

@@ -52,7 +52,7 @@ const DonationRequests = () => {
   const donationRequests = useLoaderData()
   
   const pendingReq = donationRequests.filter(req => req.status === 'pending')
-  console.log(pendingReq);
+ 
   return (
     <div className="container mx-auto p-4">
       <h1 className="text-3xl font-bold text-center my-8">Pending Blood Donation Requests</h1>

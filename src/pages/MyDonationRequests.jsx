@@ -2,7 +2,7 @@ import React, { useContext, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import Table from '../Components/Table';
-import { QueryClient, useQuery } from '@tanstack/react-query';
+import { QueryClient, useQuery, useQueryClient } from '@tanstack/react-query';
 import axios from 'axios';
 import Loading from '../Components/Loading';
 
@@ -16,9 +16,10 @@ const MyDonationRequests = () => {
     const [currentPage, setCurrentPage] = useState(1);
     const requestsPerPage = 5;
     const [role, setRole] = useState('')
+ const queryClient = useQueryClient();
 
     const { data: request = [], isLoading } = useQuery({
-        queryKey: ['donationRequests', user?.email],
+        queryKey: ['donationRequests'],
         queryFn: async () => {
             const res = await axios.get('http://localhost:5000/donationRequests');
             return res.data;
@@ -41,7 +42,7 @@ const MyDonationRequests = () => {
         .then(res =>{
             setRole(res.data.role);
         })
-        const userRequests = request.filter(req => req.name === user.displayName)
+        const userRequests = request.filter(req => req.email === user.email)
         setAllRequests(userRequests);
     }, [user, request,role])
 
@@ -53,18 +54,12 @@ const MyDonationRequests = () => {
     
      const handleDone = async (id) =>{
         await axios.patch(`http://localhost:5000/update-status/${id}?status=Done`)
-        .then(res => {
-            console.log(res.data);
-        })
-        QueryClient.invalidateQueries(['donationRequests']);
+        queryClient.invalidateQueries(['donationRequests']);
         
     }
     const handlecancel = async(id )=>{
        await axios.patch(`http://localhost:5000/update-status/${id}?status=Cancel`)
-        .then(res => {
-            console.log(res.data);
-        })
-        QueryClient.invalidateQueries(['donationRequests']);
+        queryClient.invalidateQueries(['donationRequests']);
     }
 
     if (isLoading) return <Loading></Loading>

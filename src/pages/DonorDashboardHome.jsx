@@ -2,17 +2,40 @@ import React, { useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import Table from '../Components/Table';
+import axios from 'axios';
+import Loading from '../Components/Loading';
+import { QueryClient, useQuery } from '@tanstack/react-query';
 
-const DonorDashboardHome = ({ data, role }) => {
+const fetchRequests = async () => {
+
+    const res = await axios.get('http://localhost:5000/donationRequests');
+    return res.data;
+};
+
+const DonorDashboardHome = ({  role }) => {
+
     const { user } = useContext(AuthContext);
     const userName = user?.displayName || 'Donor';
 
-    const recentRequests = data?.filter(
-        req => req.email === user?.email
-    ).slice(0, 3);
+    const { data: datas = [], isLoading } = useQuery({
+        queryKey: ['donationRequests'],
+        queryFn: fetchRequests,
+    });
+ 
+    const recentRequests = datas.filter(req => req.name === user.displayName).slice(0, 3);
 
-    
+    const handleCancelByDoner = async (id) => {
+        await axios.patch(`http://localhost:5000/update-status/${id}?status=Cancel`)
+        QueryClient.invalidateQueries(['donationRequests']); // Refetch after delete
+    };
+    const handleDoneByDoner =  (id) => {
+        console.log(id);
+        // await axios.patch(`http://localhost:5000/update-status/${id}?status=Done`)
+        // QueryClient.invalidateQueries(['donationRequests']); // Refetch after delete
+    };
+    console.log(recentRequests)
 
+    if(isLoading) return <Loading></Loading>
     return (
         <div className="p-4">
             <h1 className="text-3xl font-bold mb-6">Welcome, {userName}!</h1>
@@ -36,7 +59,12 @@ const DonorDashboardHome = ({ data, role }) => {
                             </thead>
                             <tbody>
                                 {recentRequests.map(request => (
-                                    <Table key={request._id}  role={role} request={request} />
+                                    <Table key={request._id}  
+                                    role={role}
+                                    test={'test'}
+                                    handleDoneByDoner={handleDoneByDoner}
+                                    handleCancelByDoner={handleCancelByDoner}
+                                     request={request} />
                                 ))}
                             </tbody>
                         </table>

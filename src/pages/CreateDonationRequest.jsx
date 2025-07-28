@@ -3,8 +3,18 @@ import { AuthContext } from '../AuthProvider/AuthProvider';
 import { useForm } from 'react-hook-form';
 import axios from 'axios';
 import Swal from 'sweetalert2';
+import Loading from '../Components/Loading';
 
 const CreateDonationRequest = () => {
+    const {user} = use(AuthContext)
+    const [mainUser, setMainUser] = useState({})
+    useEffect(()=>{
+        axios.get(`http://localhost:5000/user?email=${user.email}`)
+        .then(res =>{
+            setMainUser(res.data);
+        })
+    },[user])
+
     const [districts, setDistricts] = useState([]);
     const [upazilas, setUpazilas] = useState([]);
     const [filteredUpazilas, setFilteredUpazilas] = useState([]);
@@ -24,7 +34,6 @@ const CreateDonationRequest = () => {
         }
     };
 
-    const { user } = use(AuthContext)
 
     useEffect(() => {
         fetch('/districs.json')
@@ -43,6 +52,8 @@ const CreateDonationRequest = () => {
                 }
             });
     }, []);
+
+    
 
 
     const onsubmit = (data) => {
@@ -68,8 +79,9 @@ const CreateDonationRequest = () => {
                 }
             })
         
+        
         }
-
+ if(mainUser.action === 'active') return <Loading></Loading>
 
 return (
     <div className="p-4">

@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 import { Link } from 'react-router';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 // handleDelete
-const Table = ({ request, role, handleProcess, handleCancel, handleDone, handlecancel }) => {
+const Table = ({ request, role, handleProcess, handleCancel,handlecancel, handleDone }) => {
     const {
         recipient_name,
         recipient_district,
@@ -13,9 +13,10 @@ const Table = ({ request, role, handleProcess, handleCancel, handleDone, handlec
         donation_time,
         _id,
         status,
-
     } = request
     // const status = 'cancel'
+
+    
 
     return (
         <tr key={request._id}>
@@ -41,18 +42,29 @@ const Table = ({ request, role, handleProcess, handleCancel, handleDone, handlec
 
                             <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
                                 {
-                                    status === 'pending' ? <li><button onClick={() => { handleProcess(_id) }} className='btn btn-active btn-sm btn-accent'>In process</button></li> :
-                                        <li><button onClick={() => { handleCancel(_id) }} className='btn btn-active btn-sm btn-error'>Cancel</button></li>
+                                    status === 'pending' ?
+                                        <>
+                                            <li><button onClick={() => { handleProcess(_id) }} className='btn btn-active btn-sm btn-accent'>In process</button></li>
+                                            <li> <Link to={`/dashboard/request-details/${_id}`} className="btn btn-sm btn-primary">View</Link></li>
+                                        </> :
+                                        status === 'Inprocess' ?
+                                            <>
+                                                <li><button onClick={() => { handleCancel(_id) }} className='btn btn-active btn-sm btn-error'>Cancel</button></li>
+                                                <li><button onClick={() => { handleDone(_id) }} className='btn btn-active btn-sm btn-accent'>Done</button></li>
+                                            </> :
+                                            status === 'Cancel' ? "" :
+                                                status === 'Done' ? '' : ''
                                 }
-                                <li> <Link to={`/dashboard/request-details/${_id}`} className="btn btn-sm btn-primary">View</Link></li>
+
+
                             </ul>
                         </div> :
                             role === 'admin' ? <div className="dropdown dropdown-bottom dropdown-end">
-                                <div tabIndex={0} role="button" className="btn m-1">Click ⬇️</div>
+                                <div tabIndex={0} role="button" className="btn m-1">Action</div>
                                 <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
-                                    <li><a>admin</a></li>
-                                    <li><a>Item 2</a></li>
+                                    <li> <Link to={`/dashboard/update-donation-request/${_id}`} className="btn btn-sm btn-accent">Edit</Link></li>
                                     <li> <Link to={`/dashboard/request-details/${_id}`} className="btn btn-sm btn-primary">View</Link></li>
+                                    <li><button className='btn btn-active btn-sm btn-error'>delete</button></li>
                                 </ul>
                             </div> :
                                 role === 'donor' ? <div className="dropdown dropdown-bottom dropdown-end">
@@ -60,7 +72,7 @@ const Table = ({ request, role, handleProcess, handleCancel, handleDone, handlec
                                     <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
                                         {
                                             status === 'Inprocess' ? <>
-                                                <li><button onClick={() => { handleDone(_id) }} className='btn btn-active btn-sm btn-accent'>Done</button></li>
+                                                <li><button onClick={() =>  handleDone(_id) } className='btn btn-active btn-sm btn-accent'>Done</button></li>
                                                 <li><button onClick={() => { handlecancel(_id) }} className='btn btn-active btn-sm btn-error'>Cancel</button></li>
 
                                             </> :

@@ -1,22 +1,61 @@
 import React, { use } from 'react';
 import { FaTimes } from 'react-icons/fa';
 import { AuthContext } from '../AuthProvider/AuthProvider';
+import Swal from 'sweetalert2';
+import axios from 'axios';
 
 
-const DonationModal = ({ onClose,request }) => {
+const DonationModal = ({ onClose, request }) => {
     const { user } = use(AuthContext)
 
     const handelBloodRequest = (e) => {
         e.preventDefault();
         const form = e.target
 
+        Swal.fire({
+            title: "Are you sure?",
+            text: "You won't be able to revert this!",
+            icon: "warning",
+            showCancelButton: true,
+            confirmButtonColor: "#3085d6",
+            cancelButtonColor: "#d33",
+            confirmButtonText: "Yes, delete it!"
+        }).then((result) => {
+            if (result.isConfirmed) {
+                axios.patch(`http://localhost:5000/donation-requestUppdate?id=${request._id}`, reqObj)
+                    .then(res => {
+                        onClose()
+                        if (res.data.acknowledged) {
+                            Swal.fire({
+                                title: "Inprocess",
+                                text: "Your request has been Inprocess.",
+                                icon: "success"
+                            });
+                        }
+
+                    })
+            }
+        });
+
+
         const reqObj = {
             donorName: form.name.value,
-            email: form.email.value,
+            donorEmail: form.email.value,
             request_id: request._id,
-            status: request.status
+            status: 'Inprocess',
+            blood_group: request.blood_group,
+            donation_date: request.donation_date,
+            donation_time: request.donation_time,
+            email: request.email,
+            full_address: request.full_address,
+            hospital_name: request.hospital_name,
+            name: request.name,
+            recipient_district: request.recipient_district,
+            recipient_name: request.recipient_name,
+            recipient_upazila: request.recipient_upazila,
+            request_message: request.request_message,
         }
-        console.log(reqObj);
+        // console.log(reqObj);
     }
     return (
         <div className="fixed inset-0  backdrop-blur-sm  bg-opacity-50 flex justify-center items-center z-50">

@@ -7,7 +7,7 @@ import { useLoaderData, useParams } from 'react-router';
 
 // this component allows users to update their donation requests
 const UpdateRequest = () => {
-    const {recipient_name,recipient_district
+    const {recipient_name,recipient_district,request_message,full_address,hospital_name,blood_group
 } = useLoaderData()
     const {id} = useParams()
     
@@ -116,15 +116,15 @@ const UpdateRequest = () => {
                         </div>
                         <div className="form-control">
                             <label className="label"><span className="label-text">Hospital Name</span></label>
-                            <input type="text" {...register("hospital_name", { required: true })} name="hospital_name" placeholder="Hospital Name" className="input input-bordered" required />
+                            <input type="text" {...register("hospital_name", { required: true })} defaultValue={hospital_name} name="hospital_name" placeholder="Hospital Name" className="input input-bordered" required />
                         </div>
                         <div className="form-control">
                             <label className="label"><span className="label-text">Full Address Line</span></label>
-                            <input type="text" {...register("full_address", { required: true })} name="full_address" placeholder="Full Address Line" className="input input-bordered" required />
+                            <input type="text" {...register("full_address", { required: true })} defaultValue={full_address} name="full_address" placeholder="Full Address Line" className="input input-bordered" required />
                         </div>
                         <div className="form-control">
                             <label className="label"><span className="label-text">Blood Group</span></label>
-                            <select {...register("blood_group", { required: true })} name="blood_group" className="select select-bordered" required>
+                            <select {...register("blood_group", { required: true })} name="blood_group" defaultValue={blood_group} className="select select-bordered" required>
                                 <option value="" disabled>Select Blood Group</option>
                                 <option>A+</option>
                                 <option>A-</option>
@@ -146,7 +146,7 @@ const UpdateRequest = () => {
                         </div>
                         <div className="form-control md:col-span-2">
                             <label className="label"><span className="label-text">Request Message</span></label>
-                            <textarea {...register("request_message", { required: true })} name="request_message" placeholder="Why do you need blood?" className="textarea textarea-bordered" required></textarea>
+                            <textarea {...register("request_message", { required: true })} defaultValue={request_message} name="request_message" placeholder="Why do you need blood?" className="textarea textarea-bordered" required></textarea>
                         </div>
                     </div>
                     <div className="form-control mt-6">
