@@ -54,7 +54,7 @@ const route = createBrowserRouter([
                 hydrateFallbackElement: <Loading></Loading>
             },
             {
-                path: '/blog',
+                path: '/blogs',
                 loader: ()=> fetch('http://localhost:5000/blogs'),
                 Component: Blog
             },

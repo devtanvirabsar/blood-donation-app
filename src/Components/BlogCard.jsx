@@ -2,7 +2,6 @@ import React from 'react';
 import { Link } from 'react-router';
 
 const BlogCard = ({blog}) => {
-    console.log(blog);
     return (
         <div className="card bg-base-100 shadow-xl">
             <figure><img src={blog.thumbnail} alt={blog.title} className="w-full h-48 object-cover" /></figure>
