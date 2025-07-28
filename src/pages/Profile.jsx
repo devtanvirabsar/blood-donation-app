@@ -34,7 +34,7 @@ const { data: userInfo = {}, isLoading } = useQuery({
         name: nameRef.current.value,
         district: districtRef.current.value,
         upozela: upazilaRef.current.value,
-        bloodGroup: bloodGroupRef.current.value
+        blood_group: bloodGroupRef.current.value
       }
       await axios.patch(`http://localhost:5000/update-user?email=${user?.email}`, data)
        queryClient.invalidateQueries(['user', user?.email]);

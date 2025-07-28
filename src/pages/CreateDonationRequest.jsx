@@ -4,6 +4,7 @@ import { useForm } from 'react-hook-form';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import Loading from '../Components/Loading';
+import Worning from '../Components/Worning';
 
 const CreateDonationRequest = () => {
     const {user} = use(AuthContext)
@@ -81,7 +82,7 @@ const CreateDonationRequest = () => {
         
         
         }
- if(mainUser.action === 'active') return <Loading></Loading>
+ if(mainUser.action === 'block') return <Worning></Worning>
 
 return (
     <div className="p-4">

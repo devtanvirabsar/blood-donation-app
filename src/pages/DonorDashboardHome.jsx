@@ -22,7 +22,7 @@ const DonorDashboardHome = ({  role }) => {
         queryFn: fetchRequests,
     });
  
-    const recentRequests = datas.filter(req => req.name === user.displayName).slice(0, 3);
+    const recentRequests = datas.filter(req => req.email === user.email).slice(0, 3);
 
     const handleCancelByDoner = async (id) => {
         await axios.patch(`http://localhost:5000/update-status/${id}?status=Cancel`)
@@ -33,7 +33,7 @@ const DonorDashboardHome = ({  role }) => {
         // await axios.patch(`http://localhost:5000/update-status/${id}?status=Done`)
         // QueryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
-    console.log(recentRequests)
+    
 
     if(isLoading) return <Loading></Loading>
     return (
