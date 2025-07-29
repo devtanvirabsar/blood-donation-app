@@ -1,13 +1,15 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import React, { useEffect, useState } from 'react';
+import React, { use, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import Loading from '../Components/Loading';
 import axios from 'axios';
 import ManageBlogCard from '../Components/ManageBlogCard';
 import Swal from 'sweetalert2';
+import { AuthContext } from '../AuthProvider/AuthProvider';
 
 const ContentManagement = () => {
-    // const [blogs, setBlogs] = useState([]);
+    const [mainuser, setMainUser] = useState({})
+    const {user} = use(AuthContext)
     const [filteredBlogs, setFilteredBlogs] = useState([]);
     const [filterStatus, setFilterStatus] = useState('all');
 
@@ -21,9 +23,15 @@ const ContentManagement = () => {
         }
     })
 
-    // setFilterStatus(blogs);
-    // console.log(blogs);
+    
+    useEffect(()=>{
+        axios.get(`http://localhost:5000/user?email=${user?.email}`)
+        .then(res => {
+            setMainUser(res.data.role);
+        })
+    },[user])
 
+    
 
     useEffect(() => {
         if (filterStatus === 'all') {
@@ -69,9 +77,7 @@ const ContentManagement = () => {
             })
         }
         queryClient.invalidateQueries(['blogs']);
-        // 
-        console.log(`Blog ${id} deleted`);
-        // In a real app, delete from backend
+        
 
     };
 
@@ -106,6 +112,7 @@ const ContentManagement = () => {
                         handlePublish={handlePublish}
                         handleUnpublish={handleUnpublish}
                         handleDelete={handleDelete}
+                        role={mainuser}
                     ></ManageBlogCard>)}
                 </div>
             ) : (
