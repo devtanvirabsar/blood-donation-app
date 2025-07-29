@@ -1,8 +1,8 @@
-8. Blood Donation Request Details Page(private🔒)
-This page will have all of the information that was provided during creation of a donation request. (you will find on the → Create Donation Request Page)
-Below that information will have a donate button. And by clicking on the button will open a modal with a form and confirm button
-The form will have following input fields
-donor name(read only - logged in user name)
-donor email(read only - logged in user email)
-
+Funding Page
+This page will show all of the funds made by the users. Show in tabular form.
+Each funding will have the name of the user who has given the fund, fund amount, funding date
+Keep a give fund button to give funding on this page at the top. By clicking the button users will be able to  give fund for the organization(integrate stripe payment method for this)
+Showing total funds on admin and volunteers dashboard is part of a challenging task.
+Show pagination where it is necessary.
+ the search form donors list will be shown below based on the search. The view of this section depends on your website theme.
 

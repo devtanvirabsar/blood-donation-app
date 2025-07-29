@@ -6,7 +6,7 @@ import Swal from 'sweetalert2';
 const EditBlog = () => {
     const [image, setImage] = useState('')
     const {id} = useParams()
-    console.log(id);
+    // console.log(id);
     const handelImg = async (e) => {
             const file = e.target.files[0];
             const formdata = new FormData();
@@ -17,7 +17,7 @@ const EditBlog = () => {
     
             try {
                 const res = await axios.post(`https://api.cloudinary.com/v1_1/dcc3yu4ae/image/upload`, formdata)
-                console.log(res);
+                // console.log(res);
                 if (res.data.secure_url) {
                     setImage(res.data.secure_url); // Use secure_url
                     console.log('Image uploaded:', res.data.secure_url);
@@ -25,7 +25,7 @@ const EditBlog = () => {
                     console.error('Image upload failed:', res.data);
                 }
             } catch (err) {
-                console.log(err);
+                alert(err);
             }
     
         }
@@ -38,7 +38,7 @@ const EditBlog = () => {
         data.status = "draft"; // Default status for new blogs
 
 
-        const res = await axios.post(`http://localhost:5000/edit/blog/${id}`, data)
+        const res = await axios.post(`https://assignment-12-server-six-dusky.vercel.app/edit/blog/${id}`, data)
         console.log(res.data);
         if (res.data.acknowledged) {
             Swal.fire({
@@ -46,7 +46,7 @@ const EditBlog = () => {
                 icon: "success",
                 draggable: true
             });
-            // e.target.reset();
+            e.target.reset();
         }
 
     };

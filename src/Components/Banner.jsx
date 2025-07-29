@@ -10,7 +10,7 @@ const Banner = () => {
                     <h1 className="mb-5 text-5xl font-bold">Donate Blood, Save Lives</h1>
                     <p className="mb-5">Your donation can make a difference. Join our community of donors and help save lives.</p>
                     <Link to="/register" className="btn btn-primary mr-4">Join as a donor</Link>
-                    <Link to="/donation-requests" className="btn btn-secondary">Search Donors</Link>
+                    <Link to="/search" className="btn btn-secondary">Search Donors</Link>
                 </div>
             </div>
         </div>

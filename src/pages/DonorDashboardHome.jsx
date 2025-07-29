@@ -8,7 +8,7 @@ import { QueryClient, useQuery } from '@tanstack/react-query';
 
 const fetchRequests = async () => {
 
-    const res = await axios.get('http://localhost:5000/donationRequests');
+    const res = await axios.get('https://assignment-12-server-six-dusky.vercel.app/donationRequests');
     return res.data;
 };
 
@@ -25,7 +25,7 @@ const DonorDashboardHome = ({  role }) => {
     const recentRequests = datas.filter(req => req.email === user.email).slice(0, 3);
 
     const handleCancelByDoner = async (id) => {
-        await axios.patch(`http://localhost:5000/update-status/${id}?status=Cancel`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Cancel`)
         QueryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
     const handleDoneByDoner =  (id) => {

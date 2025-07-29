@@ -20,7 +20,7 @@ const Profile = () => {
 const { data: userInfo = {}, isLoading } = useQuery({
   queryKey: ['user', user?.email],
   queryFn: async () => {
-    const res = await axios.get(`http://localhost:5000/user?email=${user?.email}`);
+    const res = await axios.get(`https://assignment-12-server-six-dusky.vercel.app/user?email=${user?.email}`);
     return res.data;
   },
   enabled: !!user?.email, // only run if email exists
@@ -36,7 +36,7 @@ const { data: userInfo = {}, isLoading } = useQuery({
         upozela: upazilaRef.current.value,
         blood_group: bloodGroupRef.current.value
       }
-      await axios.patch(`http://localhost:5000/update-user?email=${user?.email}`, data)
+      await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-user?email=${user?.email}`, data)
        queryClient.invalidateQueries(['user', user?.email]);
 
     }
@@ -92,7 +92,7 @@ const { data: userInfo = {}, isLoading } = useQuery({
               <label className="label">
                 <span className="label-text flex items-center gap-2"><FaTint className='text-red-500' />Blood Group</span>
               </label>
-              <input type="text" name="bloodGroup" ref={bloodGroupRef} defaultValue={userInfo.bloodGroup} className="input input-bordered w-full" disabled={!isEditing} />
+              <input type="text" name="blood-group" ref={bloodGroupRef} defaultValue={userInfo.blood_group} className="input input-bordered w-full" disabled={!isEditing} />
             </div>
           </form>
         </div>

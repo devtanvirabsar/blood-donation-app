@@ -22,9 +22,11 @@ import RequestDetailes from "../pages/RequestDetails";
 import AllDonationReq from "../Components/AllDonationReq";
 import DonationRequests from "../pages/DonationRequests";
 import EditBlog from "../Components/EditBlog";
+import Search from "../pages/Search";
+import Funding from "../pages/Funding";
+import Payment from "../Components/Payment";
 
 
-// https://github.com/Programming-Hero-Web-Course4/b11a12-client-side-devtanvirabsar.git
 const route = createBrowserRouter([
     {
         path: '/',
@@ -44,24 +46,36 @@ const route = createBrowserRouter([
             },
             {
                 path: '/donation-requests',
-                loader: ()=> fetch('http://localhost:5000/donationRequests'),
+                loader: ()=> fetch('https://assignment-12-server-six-dusky.vercel.app/donationRequests'),
                 Component: DonationRequests
             },
             {
                 path: '/donation-requests/Detailes/:id',
-                loader: ({params}) => fetch(`http://localhost:5000/donation-reqest/${params.id}`),
+                loader: ({params}) => fetch(`https://assignment-12-server-six-dusky.vercel.app/donation-reqest/${params.id}`),
                 element: <PrivateRoute><RequestDetailes></RequestDetailes></PrivateRoute>,
                 hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: '/blogs',
-                loader: ()=> fetch('http://localhost:5000/blogs'),
+                loader: ()=> fetch('https://assignment-12-server-six-dusky.vercel.app/blogs'),
                 Component: Blog
             },
             {
                 path: '/blog/:id',
-                loader: ({params}) => fetch(`http://localhost:5000/blogs/${params.id}`),
+                loader: ({params}) => fetch(`https://assignment-12-server-six-dusky.vercel.app/blogs/${params.id}`),
                 Component: BlogDetails
+            },
+            {
+                path: '/funding',
+                Component: Funding
+            },
+            {
+                path: '/search',
+                Component: Search
+            },
+            {
+                path: '/funding/payment',
+                Component: Payment
             }
         ]
     },
@@ -71,7 +85,7 @@ const route = createBrowserRouter([
         children: [
             {
                 index: true,
-                loader: ()=> fetch('http://localhost:5000/donationRequests'),
+                loader: ()=> fetch('https://assignment-12-server-six-dusky.vercel.app/donationRequests'),
                 Component: DashboardHome
             },
             {
@@ -109,13 +123,13 @@ const route = createBrowserRouter([
             },
             {
                 path: 'update-donation-request/:id',
-                loader: ({params}) => fetch(`http://localhost:5000/donation-reqest/${params.id}`),
+                loader: ({params}) => fetch(`https://assignment-12-server-six-dusky.vercel.app/donation-reqest/${params.id}`),
                 Component: UpdateRequest,
                 hydrateFallbackElement: <Loading></Loading>
             },
             {
                 path: 'request-details/:id',
-                loader: ({params}) => fetch(`http://localhost:5000/donation-reqest/${params.id}`),
+                loader: ({params}) => fetch(`https://assignment-12-server-six-dusky.vercel.app/donation-reqest/${params.id}`),
                 Component: RequestDetailes
             }
         ]

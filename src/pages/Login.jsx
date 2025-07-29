@@ -2,6 +2,7 @@ import React, { use } from 'react';
 import { useForm } from 'react-hook-form';
 import { NavLink, useNavigate } from 'react-router';
 import { AuthContext } from '../AuthProvider/AuthProvider';
+import { useLocation } from 'react-router';
 
 
 
@@ -9,16 +10,19 @@ const Login = () => {
     const {register,handleSubmit, formState: { errors }} = useForm();
     const {login} = use(AuthContext)
     const navigate = useNavigate();
+    const location = useLocation()
     const onsubmit = (data) => {
         login(data.email, data.password)
             .then(() => {
-                navigate('/');
+                //
+                navigate(`${location.state ? location.state :  '/'}`);
                 
             })
             .catch((error) => {
                 console.error("Login failed:", error);
             })
     }
+
     
     return (
         <div className="hero min-h-screen bg-base-200">

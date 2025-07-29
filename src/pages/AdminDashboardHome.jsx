@@ -9,14 +9,14 @@ const AdminDashboardHome = () => {
 
     useEffect(() => {
         // Fetch total users
-        axios.get('http://localhost:5000/users')
+        axios.get('https://assignment-12-server-six-dusky.vercel.app/users')
         .then(res =>{
             const user = res.data
             const donor = user.filter(u => u.role === 'donor')
             setTotalUsers(donor.length);
         })
         
-        axios.get('http://localhost:5000/donationRequests')
+        axios.get('https://assignment-12-server-six-dusky.vercel.app/donationRequests')
         .then(res => {
             setTotalDonationRequests(res.data.length);
         })

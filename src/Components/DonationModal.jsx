@@ -22,7 +22,7 @@ const DonationModal = ({ onClose, request }) => {
             confirmButtonText: "Yes, delete it!"
         }).then((result) => {
             if (result.isConfirmed) {
-                axios.patch(`http://localhost:5000/donation-requestUppdate?id=${request._id}`, reqObj)
+                axios.patch(`https://assignment-12-server-six-dusky.vercel.app/donation-requestUppdate?id=${request._id}`, reqObj)
                     .then(res => {
                         onClose()
                         if (res.data.acknowledged) {

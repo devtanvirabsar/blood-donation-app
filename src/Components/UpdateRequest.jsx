@@ -49,7 +49,7 @@ const UpdateRequest = () => {
     }, []);
 
      const onsubmit = (data) => {
-            axios.patch(`http://localhost:5000/update-donation-request/${id}`, data)
+            axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-donation-request/${id}`, data)
                 .then(res => {
                     console.log(res.data);
                     if (res.data.acknowledged) {

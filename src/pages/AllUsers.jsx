@@ -15,7 +15,7 @@ const AllUsers = () => {
     const { data: users = [], isLoading } = useQuery({
         queryKey: ['users'],
         queryFn: async () => {
-            const res = await axios.get('http://localhost:5000/users');
+            const res = await axios.get('https://assignment-12-server-six-dusky.vercel.app/users');
             return res.data
         }
     })
@@ -32,30 +32,30 @@ const filtereduser = users.filter(u => u.email !== user.email)
 
     const handleBlock = async (id) => {
         const action = 'block'
-        await axios.patch(`http://localhost:5000/update-action?action=${action}&id=${id}`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-action?action=${action}&id=${id}`)
         queryClient.invalidateQueries(['users']);
     };
 
     const handleUnblock = async (id) => {
         const action = 'active'
-        axios.patch(`http://localhost:5000/update-action?action=${action}&id=${id}`)
+        axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-action?action=${action}&id=${id}`)
         queryClient.invalidateQueries(['users']);
     };
 
     const handleMakeVolunteer = async (id, role) => {
-        await axios.patch(`http://localhost:5000/update-role?role=${role}&id=${id}`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-role?role=${role}&id=${id}`)
         queryClient.invalidateQueries(['users']);
     }
 
     const handleMakeAdmin = async (id) => {
         const role = 'admin'
-        await axios.patch(`http://localhost:5000/update-role?role=${role}&id=${id}`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-role?role=${role}&id=${id}`)
         queryClient.invalidateQueries(['users']);
     };
 
     const handleMakeDonor = async (id) => {
         const role = 'donor'
-        await axios.patch(`http://localhost:5000/update-role?role=${role}&id=${id}`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-role?role=${role}&id=${id}`)
         queryClient.invalidateQueries(['users']);
     };
 

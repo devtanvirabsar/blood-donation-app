@@ -9,7 +9,7 @@ const DashboardLayout = () => {
     const [useer, setUseer] = useState(null)
 
     useEffect(() => {
-        axios.get(`http://localhost:5000/user?email=${user?.email}`)
+        axios.get(`https://assignment-12-server-six-dusky.vercel.app/user?email=${user?.email}`)
             .then((res) => {
                 setUseer(res.data);
             })

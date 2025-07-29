@@ -18,14 +18,14 @@ const ContentManagement = () => {
     const { data: blogs = [], isLoading } = useQuery({
         queryKey: ['blogs'],
         queryFn: async () => {
-            const res = await axios.get('http://localhost:5000/blogs');
+            const res = await axios.get('https://assignment-12-server-six-dusky.vercel.app/blogs');
             return res.data
         }
     })
 
     
     useEffect(()=>{
-        axios.get(`http://localhost:5000/user?email=${user?.email}`)
+        axios.get(`https://assignment-12-server-six-dusky.vercel.app/user?email=${user?.email}`)
         .then(res => {
             setMainUser(res.data.role);
         })
@@ -42,7 +42,7 @@ const ContentManagement = () => {
     }, [blogs, filterStatus]);
 
     const handlePublish = async (id) => {
-        const res = await axios.patch(`http://localhost:5000/update-post?status=publish&id=${id}`)
+        const res = await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-post?status=publish&id=${id}`)
         if (res.data.acknowledged) {
             Swal.fire({
                 title: "Blog updated successfully!",
@@ -55,7 +55,7 @@ const ContentManagement = () => {
     };
 
     const handleUnpublish = async (id) => {
-        const res = await axios.patch(`http://localhost:5000/update-post?status=draft&id=${id}`)
+        const res = await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-post?status=draft&id=${id}`)
         if (res.data.acknowledged) {
             Swal.fire({
                 title: "Blog updated successfully!",
@@ -67,7 +67,7 @@ const ContentManagement = () => {
     };
 
     const handleDelete = async(id) => {
-         const res = await axios.delete(`http://localhost:5000/delete/blog/${id}`)
+         const res = await axios.delete(`https://assignment-12-server-six-dusky.vercel.app/delete/blog/${id}`)
          console.log(res.data);
         if (res.data.acknowledged) {
             Swal.fire({

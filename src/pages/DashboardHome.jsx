@@ -16,7 +16,7 @@ const DashboardHome = () => {
     // Fetch user details (like role) from backend using email
     useEffect(() => {
         if (user?.email) {
-            axios.get(`http://localhost:5000/user?email=${user.email}`)
+            axios.get(`https://assignment-12-server-six-dusky.vercel.app/user?email=${user.email}`)
                 .then(res => {
                     setMainUser(res.data);
                     setRole(res.data.role); // set user info (with role)

@@ -10,7 +10,7 @@ const CreateDonationRequest = () => {
     const {user} = use(AuthContext)
     const [mainUser, setMainUser] = useState({})
     useEffect(()=>{
-        axios.get(`http://localhost:5000/user?email=${user.email}`)
+        axios.get(`https://assignment-12-server-six-dusky.vercel.app/user?email=${user.email}`)
         .then(res =>{
             setMainUser(res.data);
         })
@@ -59,7 +59,7 @@ const CreateDonationRequest = () => {
 
     const onsubmit = (data) => {
         data.status = 'pending'
-        axios.post('http://localhost:5000/donation-requests', data)
+        axios.post('https://assignment-12-server-six-dusky.vercel.app/donation-requests', data)
             .then(res => {
                 
                 if (res.data.insertedId) {

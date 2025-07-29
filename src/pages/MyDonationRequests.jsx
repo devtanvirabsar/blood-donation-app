@@ -21,7 +21,7 @@ const MyDonationRequests = () => {
     const { data: request = [], isLoading } = useQuery({
         queryKey: ['donationRequests'],
         queryFn: async () => {
-            const res = await axios.get('http://localhost:5000/donationRequests');
+            const res = await axios.get('https://assignment-12-server-six-dusky.vercel.app/donationRequests');
             return res.data;
         }
     })
@@ -38,7 +38,7 @@ const MyDonationRequests = () => {
     }, [filterStatus, allRequests]);
 
     useEffect(() => {
-        axios.get(`http://localhost:5000/user?email=${user?.email}`)
+        axios.get(`https://assignment-12-server-six-dusky.vercel.app/user?email=${user?.email}`)
         .then(res =>{
             setRole(res.data.role);
         })
@@ -53,12 +53,12 @@ const MyDonationRequests = () => {
     const paginate = (pageNumber) => setCurrentPage(pageNumber);
     
      const handleDone = async (id) =>{
-        await axios.patch(`http://localhost:5000/update-status/${id}?status=Done`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Done`)
         queryClient.invalidateQueries(['donationRequests']);
         
     }
     const handlecancel = async(id )=>{
-       await axios.patch(`http://localhost:5000/update-status/${id}?status=Cancel`)
+       await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Cancel`)
         queryClient.invalidateQueries(['donationRequests']);
     }
 

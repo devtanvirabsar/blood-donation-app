@@ -12,6 +12,9 @@ const Registration = () => {
     const [filteredUpazilas, setFilteredUpazilas] = useState([]);
     const [selectedDistrict, setSelectedDistrict] = useState('');
     const [image, setImage] = useState(null);
+    const [confirmPassword, setConfirmPassword] = useState('');
+    const [passwordMismatch, setPasswordMismatch] = useState(false);
+
 
     const { register, setValue, handleSubmit, formState: { errors } } = useForm();
     const navigate = useNavigate()
@@ -72,7 +75,12 @@ const Registration = () => {
     const bloodGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
 
     const onsubmit = (data) => {
-        
+        if (data.password !== confirmPassword) {
+            setPasswordMismatch(true);
+            return;
+        }
+        setPasswordMismatch(false);
+        // console.log(data);
         createUser(data.email, data.password)
             .then(() => {
 
@@ -80,17 +88,17 @@ const Registration = () => {
                     displayName: data.name,
                     photoURL: data.image
                 })
-                
-                axios.post('http://localhost:5000/user', data)
+
+                axios.post('https://assignment-12-server-six-dusky.vercel.app/user', data)
                     .then(res => {
-                       
+
                         if (res.data.acknowledged) {
                             navigate('/')
-                        } 
+                        }
                     })
             })
-        
-        
+
+
     };
 
     return (
@@ -118,22 +126,7 @@ const Registration = () => {
                             <span className="label-text">Email</span>
                         </label>
                         <input {...register("email", { required: true })} type="email" placeholder="email" className="input input-bordered" required />
-                        {/* ... other form fields ... */}
-                        {/* <div className="form-control">
-                            <label className="label">
-                                <span className="label-text">District</span>
-                            </label>
-                            <select
-                                {...register("district", { required: true })}
-                                className="select select-bordered" onChange={handleDistrictChange} value={selectedDistrict}>
-                                <option disabled value="">Select District</option>
-                                {districts.map(district => (
-                                    <option key={district.id} value={district.id}>
-                                        {district.name}
-                                    </option>
-                                ))}
-                            </select>
-                        </div> */}
+
                         <div className="form-control">
                             <label className="label">
                                 <span className="label-text">District</span>
@@ -179,8 +172,8 @@ const Registration = () => {
                             </label>
                             <select
                                 id="bloodGroup"
-                                name="bloodGroup"
-                                {...register("bloodGroup", { required: true })}
+                                name="blood_group"
+                                {...register("blood_group", { required: true })}
                                 className="select select-bordered"
                                 required
                             >
@@ -197,13 +190,28 @@ const Registration = () => {
                             <span className="label-text">Password</span>
                         </label>
                         <input type="password" {...register("password", { required: true })} placeholder="Password" className="input input-bordered" required />
+                        <label className="label mt-2">
+                            <span className="label-text">Confirm Password</span>
+                        </label>
+                        <input
+                            type="password"
+                            value={confirmPassword}
+                            onChange={(e) => setConfirmPassword(e.target.value)}
+                            placeholder="Confirm Password"
+                            className="input input-bordered"
+                            required
+                        />
+
+                        {passwordMismatch && (
+                            <p className="text-red-500 mt-1">Passwords do not match</p>
+                        )}
                         {errors.name && <span className="text-red-500">This field is required</span>}
-                                <p className='text-center mb-4'>Already have an account? <NavLink to='/login' className='text-primary'>Login</NavLink></p>
+                        <p className='text-center mb-4'>Already have an account? <NavLink to='/login' className='text-primary'>Login</NavLink></p>
                         <div className="form-control mt-6">
                             <button className="btn btn-primary">Register</button>
                         </div>
                     </form>
-                    
+
                 </div>
             </div>
         </div>

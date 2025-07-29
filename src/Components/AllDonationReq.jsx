@@ -7,7 +7,7 @@ import { AuthContext } from '../AuthProvider/AuthProvider';
 
 const fetchRequests = async () => {
 
-    const res = await axios.get('http://localhost:5000/donationRequests');
+    const res = await axios.get('https://assignment-12-server-six-dusky.vercel.app/donationRequests');
     return res.data;
 };
 const AllDonationReq = () => {
@@ -23,26 +23,26 @@ const PAGE_SIZE = 5
 
     const handleDelete = async (id) => {
 
-        await axios.delete(`http://localhost:5000/delete-request/${id}`);
+        await axios.delete(`https://assignment-12-server-six-dusky.vercel.app/delete-request/${id}`);
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
 
     const handleProcess = async (id) => {
-        await axios.patch(`http://localhost:5000/update-status/${id}?status=Inprocess`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Inprocess`)
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
     const handleCancel = async (id) => {
-        await axios.patch(`http://localhost:5000/update-status/${id}?status=Cancel`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Cancel`)
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
     const handleDone = async (id) => {
-        await axios.patch(`http://localhost:5000/update-status/${id}?status=Done`)
+        await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Done`)
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
 
 
     useEffect(() => {
-        axios.get(`http://localhost:5000/user?email=${user?.email}`)
+        axios.get(`https://assignment-12-server-six-dusky.vercel.app/user?email=${user?.email}`)
             .then(res => {
                 setCurrentRole(res.data);
             })
