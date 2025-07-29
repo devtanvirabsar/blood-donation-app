@@ -68,7 +68,7 @@ const ContentManagement = () => {
 
     const handleDelete = async(id) => {
          const res = await axios.delete(`https://assignment-12-server-six-dusky.vercel.app/delete/blog/${id}`)
-         console.log(res.data);
+        //  console.log(res.data);
         if (res.data.acknowledged) {
             Swal.fire({
                 title: "Blog updated successfully!",

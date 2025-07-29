@@ -19,7 +19,7 @@ const DonationModal = ({ onClose, request }) => {
             showCancelButton: true,
             confirmButtonColor: "#3085d6",
             cancelButtonColor: "#d33",
-            confirmButtonText: "Yes, delete it!"
+            confirmButtonText: "Yes,!"
         }).then((result) => {
             if (result.isConfirmed) {
                 axios.patch(`https://assignment-12-server-six-dusky.vercel.app/donation-requestUppdate?id=${request._id}`, reqObj)

@@ -22,7 +22,7 @@ const AddBlog = () => {
 
         try {
             const res = await axios.post(`https://api.cloudinary.com/v1_1/dcc3yu4ae/image/upload`, formdata)
-            console.log(res);
+            // console.log(res);
             if (res.data.secure_url) {
                 setImage(res.data.secure_url); // Use secure_url
                 // console.log('Image uploaded:', res.data.secure_url);

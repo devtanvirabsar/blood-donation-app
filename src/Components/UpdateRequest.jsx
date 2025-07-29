@@ -51,7 +51,7 @@ const UpdateRequest = () => {
      const onsubmit = (data) => {
             axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-donation-request/${id}`, data)
                 .then(res => {
-                    console.log(res.data);
+                    // console.log(res.data);
                     if (res.data.acknowledged) {
                         reset();
                         Swal.fire({

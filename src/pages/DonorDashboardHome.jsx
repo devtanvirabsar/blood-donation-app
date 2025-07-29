@@ -29,7 +29,7 @@ const DonorDashboardHome = ({  role }) => {
         QueryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
     const handleDoneByDoner =  (id) => {
-        console.log(id);
+        // console.log(id);
         // await axios.patch(`http://localhost:5000/update-status/${id}?status=Done`)
         // QueryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };

@@ -3,7 +3,7 @@ import { NavLink } from 'react-router';
 import { Link } from 'react-router';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 // handleDelete
-const Table = ({ request, role, handleProcess, handleCancel,handlecancel, handleDone }) => {
+const Table = ({ request, role, handleProcess, handleCancel,handlecancel, handleDone,handleDelete }) => {
     const {
         recipient_name,
         recipient_district,
@@ -64,7 +64,7 @@ const Table = ({ request, role, handleProcess, handleCancel,handlecancel, handle
                                 <ul tabIndex={0} className="dropdown-content menu bg-base-100 rounded-box z-1 w-52 p-2 shadow-sm">
                                     <li> <Link to={`/dashboard/update-donation-request/${_id}`} className="btn btn-sm btn-accent">Edit</Link></li>
                                     <li> <Link to={`/dashboard/request-details/${_id}`} className="btn btn-sm btn-primary">View</Link></li>
-                                    <li><button className='btn btn-active btn-sm btn-error'>delete</button></li>
+                                    <li><button onClick={()=> handleDelete(_id)} className='btn btn-active btn-sm btn-error'>delete</button></li>
                                 </ul>
                             </div> :
                                 role === 'donor' ? <div className="dropdown dropdown-bottom dropdown-end">
@@ -80,7 +80,7 @@ const Table = ({ request, role, handleProcess, handleCancel,handlecancel, handle
                                                 status === 'pending' ? <>
                                                     <li> <Link to={`/dashboard/update-donation-request/${_id}`} className="btn btn-sm btn-accent">Edit</Link></li>
                                                     <li> <Link to={`/dashboard/request-details/${_id}`} className="btn btn-sm btn-primary">View</Link></li>
-                                                    <li><button className='btn btn-active btn-sm btn-error'>delete</button></li>
+                                                    <li><button onClick={()=> handleDelete(_id)} className='btn btn-active btn-sm btn-error'>delete</button></li>
                                                 </> :
                                                     status === 'Cancel' ? "" :
                                                         status === 'Done' ? '' : ''

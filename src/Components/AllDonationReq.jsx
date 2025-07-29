@@ -4,6 +4,7 @@ import axios from 'axios';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import Loading from './Loading';
 import { AuthContext } from '../AuthProvider/AuthProvider';
+import Swal from 'sweetalert2';
 
 const fetchRequests = async () => {
 
@@ -19,24 +20,60 @@ const AllDonationReq = () => {
         queryKey: ['donationRequests'],
         queryFn: fetchRequests,
     });
-const PAGE_SIZE = 5
+    const PAGE_SIZE = 5
 
     const handleDelete = async (id) => {
 
-        await axios.delete(`https://assignment-12-server-six-dusky.vercel.app/delete-request/${id}`);
+        await axios.delete(`https://assignment-12-server-six-dusky.vercel.app/delete-request/${id}`)
+            .then(res => {
+                if (res.data) {
+                    Swal.fire({
+                        title: "Drag me!",
+                        icon: "success",
+                        draggable: true
+                    });
+                }
+            });
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
 
     const handleProcess = async (id) => {
         await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Inprocess`)
+        .then(res => {
+                if (res.data) {
+                    Swal.fire({
+                        title: "Drag me!",
+                        icon: "success",
+                        draggable: true
+                    });
+                }
+            });
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
     const handleCancel = async (id) => {
         await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Cancel`)
+        .then(res => {
+                if (res.data) {
+                    Swal.fire({
+                        title: "Drag me!",
+                        icon: "success",
+                        draggable: true
+                    });
+                }
+            });
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
     const handleDone = async (id) => {
         await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-status/${id}?status=Done`)
+        .then(res => {
+                if (res.data) {
+                    Swal.fire({
+                        title: "Drag me!",
+                        icon: "success",
+                        draggable: true
+                    });
+                }
+            });
         queryClient.invalidateQueries(['donationRequests']); // Refetch after delete
     };
 
@@ -71,7 +108,7 @@ const PAGE_SIZE = 5
                     </tr>
                 </thead>
                 <tbody>
-                     {paginatedRequests.map(request => (
+                    {paginatedRequests.map(request => (
                         <Table
                             key={request._id}
                             request={request}

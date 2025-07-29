@@ -20,7 +20,7 @@ const EditBlog = () => {
                 // console.log(res);
                 if (res.data.secure_url) {
                     setImage(res.data.secure_url); // Use secure_url
-                    console.log('Image uploaded:', res.data.secure_url);
+                    // console.log('Image uploaded:', res.data.secure_url);
                 } else {
                     console.error('Image upload failed:', res.data);
                 }
@@ -39,7 +39,7 @@ const EditBlog = () => {
 
 
         const res = await axios.post(`https://assignment-12-server-six-dusky.vercel.app/edit/blog/${id}`, data)
-        console.log(res.data);
+        // console.log(res.data);
         if (res.data.acknowledged) {
             Swal.fire({
                 title: "Blog updated successfully!",
