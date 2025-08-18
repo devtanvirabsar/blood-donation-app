@@ -1,8 +1,7 @@
-Funding Page
-This page will show all of the funds made by the users. Show in tabular form.
-Each funding will have the name of the user who has given the fund, fund amount, funding date
-Keep a give fund button to give funding on this page at the top. By clicking the button users will be able to  give fund for the organization(integrate stripe payment method for this)
-Showing total funds on admin and volunteers dashboard is part of a challenging task.
-Show pagination where it is necessary.
- the search form donors list will be shown below based on the search. The view of this section depends on your website theme.
+Home Page: Follow the following 3 points.
 
+-The hero section should be clean and meaningful. If a slider is used, then all the images must be of the same ratio. Also the image quality should be good enough to not get pixelated on larger displays. 
+
+-The height and width of each card in a section must be of the same size. The number of cards in each row should be well thought out and should look good. Each card should have a title, image, short description, “See more” button.
+
+-The landing page should have at least 10 relevant sections including Navbar and Footer. For example: Featured products, recent products, sales promotion, reviews, newsletter etc.
