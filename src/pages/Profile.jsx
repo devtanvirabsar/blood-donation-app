@@ -1,6 +1,6 @@
 
 import React, { use,  useRef, useState } from 'react';
-import { FaUser, FaEnvelope, FaMapMarkerAlt, FaTint, FaEdit, FaSave } from 'react-icons/fa';
+import { FaUser, FaEnvelope, FaMapMarkerAlt, FaTint, FaEdit, FaSave, FaPhone, FaHome } from 'react-icons/fa';
 import { AuthContext } from '../AuthProvider/AuthProvider';
 import axios from 'axios';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -13,6 +13,8 @@ const Profile = () => {
   const districtRef = useRef(null);
   const upazilaRef = useRef(null);
   const bloodGroupRef = useRef(null);
+  const phoneRef = useRef(null);
+  const addressRef = useRef(null);
   // const [userInfo, setUserIn] = useState({})
 
  const queryClient = useQueryClient();
@@ -34,7 +36,9 @@ const { data: userInfo = {}, isLoading } = useQuery({
         name: nameRef.current.value,
         district: districtRef.current.value,
         upozela: upazilaRef.current.value,
-        blood_group: bloodGroupRef.current.value
+        blood_group: bloodGroupRef.current.value,
+        phone: phoneRef.current.value,
+        address: addressRef.current.value
       }
       await axios.patch(`https://assignment-12-server-six-dusky.vercel.app/update-user?email=${user?.email}`, data)
        queryClient.invalidateQueries(['user', user?.email]);
@@ -73,6 +77,18 @@ const { data: userInfo = {}, isLoading } = useQuery({
                 <span className="label-text flex items-center gap-2"><FaEnvelope />Email</span>
               </label>
               <input type="email" name="email" defaultValue={userInfo.email} className="input input-bordered w-full" disabled />
+            </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text flex items-center gap-2"><FaPhone />Phone</span>
+              </label>
+              <input type="text" ref={phoneRef} name="phone" defaultValue={userInfo.phone} className="input input-bordered w-full" disabled={!isEditing} />
+            </div>
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text flex items-center gap-2"><FaHome />Address</span>
+              </label>
+              <input type="text" ref={addressRef} name="address" defaultValue={userInfo.address} className="input input-bordered w-full" disabled={!isEditing} />
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="form-control">

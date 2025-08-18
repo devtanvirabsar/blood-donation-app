@@ -25,6 +25,7 @@ import EditBlog from "../Components/EditBlog";
 import Search from "../pages/Search";
 import Funding from "../pages/Funding";
 import Payment from "../Components/Payment";
+import DashboardOverview from "../pages/DashboardOverview";
 
 
 const route = createBrowserRouter([
@@ -92,7 +93,10 @@ const route = createBrowserRouter([
                 path: 'profile',
                 Component: Profile
             },
-            
+            {
+                path: 'overview',
+                Component: DashboardOverview
+            },
             {
                 path: 'all-users',
                 Component: AllUsers

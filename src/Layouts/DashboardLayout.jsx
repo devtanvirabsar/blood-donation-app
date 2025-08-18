@@ -26,6 +26,7 @@ const DashboardLayout = () => {
                 <ul className="menu p-4 w-64 min-h-full bg-base-200 text-base-content">
                     {/* Sidebar content here */}
                     <li><Link to="/dashboard/profile">Profile</Link></li>
+                    <li><Link to="/dashboard/overview">Overview</Link></li>
                     {useer?.role === 'donor' && (
                         <>
                             <li><Link to="/dashboard">Dashboard Home</Link></li>
