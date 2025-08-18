@@ -1,6 +1,7 @@
 import React, { use } from 'react';
 import { NavLink } from 'react-router';
 import { AuthContext } from '../AuthProvider/AuthProvider';
+import ToggleTheme from './ToggleTheme';
 
 const NavBar = () => {
     const {user,Logout} = use(AuthContext)
@@ -31,6 +32,7 @@ const NavBar = () => {
                 </ul>
             </div>
             <div className="navbar-end">
+                <ToggleTheme></ToggleTheme>
                 {user? <div className="dropdown dropdown-end">
                     <div tabIndex={0} role="button" className="btn btn-ghost btn-circle avatar">
                         <div className="w-10 rounded-full">
